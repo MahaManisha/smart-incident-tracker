@@ -8,7 +8,7 @@ An enterprise-grade, high-fidelity **Incident Intelligence & Observability Platf
 
 Built with an immersive cyberpunk dark-mode aesthetic (**"INFINITUM"**), this system integrates complex operations with premium visual experience, neon accents, and modular reactive components.
 
-🚀 **Deployed Production Build:** [Access Smart Incident Tracker Live]([Paste your deployed website link here])
+🚀 **Deployed Production Build:** [Access Smart Incident Tracker Live](https://smart-incident-tracker.vercel.app/)
 
 ---
 
