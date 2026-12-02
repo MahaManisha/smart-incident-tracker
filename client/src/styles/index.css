@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap');
 @import './variables.css';
 @import './layout.css';
 @import './buttons.css';
@@ -18,9 +18,10 @@
 body {
   font-family: var(--font-sans);
   font-size: var(--font-size-base);
-  line-height: 1.5;
+  font-weight: var(--font-weight-normal);
+  line-height: 1.6;
   color: var(--text-primary);
-  background-color: var(--bg-primary); /* Set to Infinitum Black */
+  background-color: var(--bg-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -34,27 +35,41 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: #fff;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
   text-transform: uppercase;
-  text-shadow: var(--shadow-glow);
 }
 
+h1 { font-weight: var(--font-weight-bold); letter-spacing: 0.07em; }
+h2 { font-weight: var(--font-weight-bold); letter-spacing: 0.06em; }
+h3, h4, h5, h6 { font-weight: var(--font-weight-semibold); letter-spacing: 0.05em; }
+
 p {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 
 a {
+  font-family: var(--font-sans);
   color: var(--primary-color);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   transition: color var(--transition-fast);
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: var(--font-sans);
 }
 
 a:hover {
   color: var(--primary-hover);
-  text-shadow: var(--shadow-glow);
 }
 
 /* Custom Scrollbar for all elements */
@@ -64,14 +79,26 @@ a:hover {
 }
 
 *::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--bg-primary);
 }
 
 *::-webkit-scrollbar-thumb {
-  background: rgba(255, 0, 127, 0.4);
+  background: rgba(160, 160, 163, 0.35);
   border-radius: 4px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
   background: var(--primary-color);
+}
+
+/* Toastify Dark Theme Integration */
+.Toastify__toast {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.Toastify__progress-bar {
+  background: var(--primary-color) !important;
 }

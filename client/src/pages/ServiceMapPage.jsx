@@ -203,20 +203,20 @@ const ServiceMapPage = () => {
                     source: edge.source,
                     target: edge.target,
                     label: edge.label || '', // Step 6
-                    labelStyle: { fill: '#ffffff66', fontSize: 10, fontWeight: 700, fontFamily: 'Orbitron' },
-                    labelBgStyle: { fill: '#050508', fillOpacity: 0.8 },
+                    labelStyle: { fill: '#D1D1D4', fontSize: 11, fontWeight: 600, fontFamily: 'Rajdhani, Inter, sans-serif' },
+                    labelBgStyle: { fill: '#0B0D0E', fillOpacity: 0.88 },
                     type: 'smoothstep', // Step 5
                     animated: isFailurePath, // Step 3
                     style: {
-                        stroke: isFailurePath ? '#ff3e3e' : 'rgba(255, 255, 255, 0.15)',
+                        stroke: isFailurePath ? '#C41230' : 'rgba(160, 160, 163, 0.35)',
                         strokeWidth: isFailurePath ? 4 : 2, // Step 3: Thick lines
-                        filter: isFailurePath ? 'drop-shadow(0 0 8px rgba(255, 62, 62, 0.8))' : 'none'
+                        filter: isFailurePath ? 'drop-shadow(0 0 8px rgba(196, 18, 48, 0.75))' : 'none'
                     },
                     markerEnd: {
                         type: MarkerType.ArrowClosed,
                         width: 24,
                         height: 24,
-                        color: isFailurePath ? '#ff3e3e' : 'rgba(255, 255, 255, 0.15)',
+                        color: isFailurePath ? '#C41230' : 'rgba(160, 160, 163, 0.35)',
                     },
                 };
             });
@@ -264,10 +264,10 @@ const ServiceMapPage = () => {
                     ...n,
                     style: {
                         ...n.style,
-                        border: impactedIds.includes(n.id) ? '4px solid #ff3e3e' : '1px solid rgba(255,255,255,0.1)',
-                        boxShadow: impactedIds.includes(n.id) ? '0 0 25px rgba(255, 62, 62, 0.6)' : 'none',
-                        opacity: (n.id === node.id || impactedIds.includes(n.id)) ? 1 : 0.15, // Bright target, dim others
-                        transform: (n.id === node.id || impactedIds.includes(n.id)) ? 'scale(1.1)' : 'scale(1)'
+                        border: impactedIds.includes(n.id) ? '3px solid #C41230' : '1px solid rgba(160,160,163,0.22)',
+                        boxShadow: impactedIds.includes(n.id) ? '0 0 24px rgba(196, 18, 48, 0.55)' : 'none',
+                        opacity: (n.id === node.id || impactedIds.includes(n.id)) ? 1 : 0.18, // Bright target, dim others
+                        transform: (n.id === node.id || impactedIds.includes(n.id)) ? 'scale(1.08)' : 'scale(1)'
                     }
                 }))
             );
@@ -278,9 +278,9 @@ const ServiceMapPage = () => {
                     animated: impactedIds.includes(e.target),
                     style: {
                         ...e.style,
-                        stroke: impactedIds.includes(e.target) ? '#ff3e3e' : 'rgba(255,255,255,0.05)',
-                        strokeWidth: impactedIds.includes(e.target) ? 6 : 1,
-                        opacity: impactedIds.includes(e.target) ? 1 : 0.05
+                        stroke: impactedIds.includes(e.target) ? '#C41230' : 'rgba(160,160,163,0.12)',
+                        strokeWidth: impactedIds.includes(e.target) ? 5 : 1,
+                        opacity: impactedIds.includes(e.target) ? 1 : 0.12
                     }
                 }))
             );
@@ -390,7 +390,7 @@ const ServiceMapPage = () => {
                                 fitView
                                 className="cyber-flow"
                             >
-                                <Background color="#0a0a0f" gap={50} />
+                                <Background color="#1D1F22" gap={50} />
                                 <Controls />
                             </ReactFlow>
 

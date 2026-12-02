@@ -20,11 +20,11 @@ const THRESHOLD_OPTIONS = [
     { value: 'NONE',         label: 'Off' },
 ];
 
-// ── Role config ─────────────────────────────────────────────────
+// ── Role config (Jet Black + Smoke Grey + Cherry Red) ─────────────
 const ROLE_CONFIG = {
-    ADMIN:     { color: '#ff007f', glow: 'rgba(255,0,127,0.5)',   icon: <MdOutlineAdminPanelSettings />, gradient: 'linear-gradient(135deg,#ff007f,#ff5bad)' },
-    RESPONDER: { color: '#00d4ff', glow: 'rgba(0,212,255,0.5)',   icon: <FaShieldAlt />,                gradient: 'linear-gradient(135deg,#00d4ff,#007acc)' },
-    REPORTER:  { color: '#a855f7', glow: 'rgba(168,85,247,0.5)',  icon: <FaUser />,                     gradient: 'linear-gradient(135deg,#a855f7,#7c3aed)' },
+    ADMIN:     { color: '#C41230', glow: 'rgba(196,18,48,0.45)',   icon: <MdOutlineAdminPanelSettings />, gradient: 'linear-gradient(135deg,#C41230,#8E0C22)' },
+    RESPONDER: { color: '#A0A0A3', glow: 'rgba(160,160,163,0.35)', icon: <FaShieldAlt />,                gradient: 'linear-gradient(135deg,#3A3C40,#1D1F22)' },
+    REPORTER:  { color: '#D4D4D8', glow: 'rgba(212,212,216,0.3)',  icon: <FaUser />,                     gradient: 'linear-gradient(135deg,#525458,#25282C)' },
 };
 
 // ── FloatingInput ───────────────────────────────────────────────
@@ -306,9 +306,9 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                                 <div className="epm-sec-title">Alert Thresholds</div>
                                 <p className="epm-sec-desc">Choose the minimum severity level to receive alerts on each channel.</p>
                                 <div className="epm-notif-stack">
-                                    <PillSelect label="Email Alerts"  icon={<FaEnvelope />}   color="#ff007f" name="notification_emailThreshold"  value={formData.notificationPreferences.emailThreshold}  onChange={handleChange} disabled={loading} />
-                                    <PillSelect label="SMS Alerts"    icon={<FaSms />}         color="#00d4ff" name="notification_smsThreshold"    value={formData.notificationPreferences.smsThreshold}    onChange={handleChange} disabled={loading} />
-                                    <PillSelect label="Push Alerts"   icon={<FaMobileAlt />}   color="#a855f7" name="notification_pushThreshold"   value={formData.notificationPreferences.pushThreshold}   onChange={handleChange} disabled={loading} />
+                                    <PillSelect label="Email Alerts"  icon={<FaEnvelope />}   color="#C41230" name="notification_emailThreshold"  value={formData.notificationPreferences.emailThreshold}  onChange={handleChange} disabled={loading} />
+                                    <PillSelect label="SMS Alerts"    icon={<FaSms />}         color="#A0A0A3" name="notification_smsThreshold"    value={formData.notificationPreferences.smsThreshold}    onChange={handleChange} disabled={loading} />
+                                    <PillSelect label="Push Alerts"   icon={<FaMobileAlt />}   color="#D4D4D8" name="notification_pushThreshold"   value={formData.notificationPreferences.pushThreshold}   onChange={handleChange} disabled={loading} />
                                 </div>
                             </div>
                         )}
@@ -387,8 +387,6 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
 
             {/* ══ ALL STYLES ══════════════════════════════════════ */}
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap');
-
                 /* Backdrop */
                 .epm-backdrop {
                     position: fixed; inset: 0;
@@ -418,7 +416,7 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                 }
                 .epm-top-accent {
                     position: absolute; top:0; left:0; right:0; height:2px;
-                    background: linear-gradient(90deg, transparent, var(--rc), #00d4ff, transparent);
+                    background: linear-gradient(90deg, transparent, var(--rc), #A0A0A3, transparent);
                     z-index: 10;
                 }
 
@@ -426,8 +424,8 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                 .epm-sidebar {
                     width: 240px;
                     flex-shrink: 0;
-                    background: rgba(8,8,20,0.95);
-                    border-right: 1px solid rgba(255,255,255,0.06);
+                    background: #0B0D0E;
+                    border-right: 1px solid rgba(160,160,163,0.18);
                     display: flex;
                     flex-direction: column;
                     align-items: center;
@@ -455,23 +453,23 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                     content: '';
                     position: absolute; inset: -3px;
                     border-radius: 50%;
-                    background: conic-gradient(var(--rc), #00d4ff, #a855f7, var(--rc));
-                    animation: epm-spin 5s linear infinite;
+                    background: conic-gradient(var(--rc), #A0A0A3, #FFFFFF, var(--rc));
+                    animation: epm-spin 7s linear infinite;
                 }
                 @keyframes epm-spin { to { transform: rotate(360deg); } }
                 .epm-av-ring::after {
                     content: '';
                     position: absolute; inset: -3px;
                     border-radius: 50%;
-                    background: conic-gradient(var(--rc), #00d4ff, #a855f7, var(--rc));
+                    background: conic-gradient(var(--rc), #A0A0A3, #FFFFFF, var(--rc));
                     filter: blur(6px);
-                    opacity: 0.5;
-                    animation: epm-spin 5s linear infinite;
+                    opacity: 0.4;
+                    animation: epm-spin 7s linear infinite;
                 }
                 .epm-av-scan {
                     position: absolute; inset: 3px;
                     border-radius: 50%;
-                    background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+                    background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 100%);
                     animation: epm-scan 3s ease-in-out infinite;
                     z-index: 2;
                     pointer-events: none;
@@ -484,62 +482,62 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                     position: absolute; inset: 5px;
                     border-radius: 50%;
                     overflow: hidden;
-                    background: #111;
-                    border: 3px solid #0a0a1a;
+                    background: #141618;
+                    border: 3px solid #0B0D0E;
                     z-index: 3;
                     display: flex; align-items: center; justify-content: center;
                 }
                 .epm-av-img  { width:100%; height:100%; object-fit:cover; }
-                .epm-av-ph   { font-size: 2.6rem; color: #333; }
+                .epm-av-ph   { font-size: 2.6rem; color: #A0A0A3; }
                 .epm-av-cam  {
                     position: absolute; bottom: 4px; right: 4px;
                     width: 32px; height: 32px; border-radius: 50%;
                     display: flex; align-items: center; justify-content: center;
                     color: #fff; font-size: 0.75rem;
-                    border: 2px solid #080814;
+                    border: 2px solid #0B0D0E;
                     cursor: pointer; z-index: 4;
                     transition: transform 0.25s, box-shadow 0.25s;
                 }
                 .epm-av-cam:hover { transform: scale(1.15); }
-                .epm-av-hint { font-size: 0.7rem; color: #444; letter-spacing: 0.5px; margin-top: 2px; }
+                .epm-av-hint { font-size: 0.7rem; color: #A0A0A3; letter-spacing: 0.5px; margin-top: 2px; }
 
                 /* Identity card */
                 .epm-id-card {
                     text-align: center;
-                    background: rgba(255,255,255,0.03);
-                    border: 1px solid rgba(255,255,255,0.06);
+                    background: rgba(160,160,163,0.06);
+                    border: 1px solid rgba(160,160,163,0.16);
                     border-radius: 14px;
                     padding: 16px 14px;
                     width: 100%;
                     position: relative; z-index: 1;
-                    border-top: 1px solid color-mix(in srgb, var(--rc) 30%, transparent);
+                    border-top: 1px solid color-mix(in srgb, var(--rc) 35%, transparent);
                 }
-                .epm-id-name  { font-family:'Rajdhani',sans-serif; font-size:1.05rem; font-weight:700; color:#e8e8e8; margin-bottom:4px; }
-                .epm-id-email { font-size:0.7rem; color:#555; margin-bottom:12px; word-break:break-all; }
+                .epm-id-name  { font-family:var(--font-sans); font-size:1.02rem; font-weight:600; color:#FFFFFF; margin-bottom:4px; }
+                .epm-id-email { font-family:var(--font-sans); font-size:0.74rem; color:#A0A0A3; margin-bottom:12px; word-break:break-all; }
                 .epm-role-badge {
                     display: inline-flex; align-items: center; gap: 6px;
                     padding: 5px 14px; border-radius: 20px;
-                    font-family: 'Rajdhani',sans-serif; font-size:0.75rem; font-weight:700;
-                    color: #fff; letter-spacing:1.5px; text-transform:uppercase;
+                    font-family: var(--font-tech); font-size:0.8rem; font-weight:700;
+                    color: #fff; letter-spacing:0.08em; text-transform:uppercase;
                 }
                 .epm-role-ico { font-size: 0.9rem; }
 
                 /* Status */
                 .epm-status-row {
                     display: flex; align-items: center; gap: 8px;
-                    background: rgba(255,255,255,0.03);
+                    background: rgba(160,160,163,0.08);
                     border-radius: 20px; padding: 6px 14px;
                     position: relative; z-index: 1;
                 }
                 .epm-status-dot {
                     width: 8px; height: 8px; border-radius: 50%;
-                    background: #22c55e;
-                    box-shadow: 0 0 8px #22c55e;
+                    background: #FFFFFF;
+                    box-shadow: 0 0 8px rgba(255,255,255,0.6);
                     animation: epm-pulse 2s ease-in-out infinite;
                 }
-                .away .epm-status-dot { background:#ef4444; box-shadow:0 0 8px #ef4444; }
+                .away .epm-status-dot { background:#C41230; box-shadow:0 0 8px #C41230; }
                 @keyframes epm-pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
-                .epm-status-text { font-size:0.72rem; font-weight:600; color:#888; text-transform:uppercase; letter-spacing:1px; }
+                .epm-status-text { font-size:0.72rem; font-weight:600; color:#A0A0A3; text-transform:uppercase; letter-spacing:1px; }
 
                 /* Stat chips */
                 .epm-sidebar-stats {
@@ -550,17 +548,17 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                 }
                 .epm-stat-chip {
                     display: flex; justify-content: space-between; align-items: center;
-                    background: rgba(255,255,255,0.02);
-                    border: 1px solid rgba(255,255,255,0.05);
+                    background: rgba(160,160,163,0.06);
+                    border: 1px solid rgba(160,160,163,0.14);
                     border-radius: 8px; padding: 6px 12px;
                 }
-                .epm-stat-label { font-size:0.68rem; color:#555; text-transform:uppercase; letter-spacing:1px; }
-                .epm-stat-val   { font-family:'Rajdhani',sans-serif; font-size:0.8rem; font-weight:700; }
+                .epm-stat-label { font-family:var(--font-tech); font-size:0.72rem; font-weight:600; color:#A0A0A3; text-transform:uppercase; letter-spacing:0.06em; }
+                .epm-stat-val   { font-family:var(--font-tech); font-size:0.86rem; font-weight:700; }
 
                 /* ── Right panel ── */
                 .epm-panel {
                     flex: 1; display: flex; flex-direction: column;
-                    background: rgba(10,10,22,0.97);
+                    background: #141618;
                     overflow: hidden;
                 }
 
@@ -568,8 +566,8 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                 .epm-header {
                     display: flex; align-items: center; justify-content: space-between;
                     padding: 20px 28px;
-                    border-bottom: 1px solid rgba(255,255,255,0.05);
-                    background: rgba(255,255,255,0.01);
+                    border-bottom: 1px solid rgba(160,160,163,0.14);
+                    background: #1D1F22;
                     flex-shrink: 0;
                 }
                 .epm-header-left { display:flex; align-items:center; gap:14px; }
@@ -578,16 +576,16 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                     display:flex; align-items:center; justify-content:center;
                     border:1px solid; font-size:1.1rem;
                 }
-                .epm-title    { font-family:'Rajdhani',sans-serif; font-size:1.15rem; font-weight:700; color:#e8e8e8; text-transform:uppercase; letter-spacing:1.5px; }
-                .epm-subtitle { font-size:0.73rem; color:#555; margin-top:2px; }
+                .epm-title    { font-family:var(--font-heading); font-size:1.08rem; font-weight:600; color:#FFFFFF; text-transform:uppercase; letter-spacing:0.06em; }
+                .epm-subtitle { font-family:var(--font-sans); font-size:0.78rem; color:#A0A0A3; margin-top:2px; }
                 .epm-close {
                     width:34px; height:34px; border-radius:8px;
-                    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
-                    color:#666; font-size:0.9rem; cursor:pointer;
+                    background:rgba(160,160,163,0.08); border:1px solid rgba(160,160,163,0.18);
+                    color:#A0A0A3; font-size:0.9rem; cursor:pointer;
                     display:flex; align-items:center; justify-content:center;
                     transition:all 0.2s;
                 }
-                .epm-close:hover { background:rgba(255,62,62,0.15); border-color:rgba(255,62,62,0.4); color:#ff4444; transform:rotate(90deg); }
+                .epm-close:hover { background:rgba(196,18,48,0.2); border-color:#C41230; color:#FFFFFF; transform:rotate(90deg); }
 
                 /* Tabs */
                 .epm-tabs {
@@ -602,8 +600,8 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                     padding:14px 18px;
                     background:none; border:none;
                     color:#555; cursor:pointer;
-                    font-family:'Rajdhani',sans-serif; font-size:0.78rem; font-weight:700;
-                    text-transform:uppercase; letter-spacing:1px;
+                    font-family:var(--font-sans); font-size:0.84rem; font-weight:600;
+                    letter-spacing:0.02em;
                     transition:color 0.25s;
                 }
                 .epm-tab:hover { color:#aaa; }
@@ -630,8 +628,8 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                     to   { opacity:1; transform:translateY(0); }
                 }
                 .epm-sec-title {
-                    font-family:'Rajdhani',sans-serif; font-size:0.75rem; font-weight:700;
-                    text-transform:uppercase; letter-spacing:2px; color:#666;
+                    font-family:var(--font-heading); font-size:0.78rem; font-weight:600;
+                    text-transform:uppercase; letter-spacing:0.08em; color:#A0A0A3;
                     margin-bottom:18px;
                     display:flex; align-items:center; gap:10px;
                 }
@@ -650,40 +648,40 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                     transition:all 0.25s; position:relative;
                 }
                 .fi-wrap:hover:not(.fi-readonly) { border-color:rgba(255,255,255,0.15); }
-                .fi-focused { border-color:#ff007f !important; background:rgba(255,0,127,0.05) !important; box-shadow:0 0 0 3px rgba(255,0,127,0.1), 0 0 20px rgba(255,0,127,0.1); }
-                .fi-readonly { border-style:dashed; opacity:0.6; }
+                .fi-focused { border-color:#C41230 !important; background:rgba(196,18,48,0.08) !important; box-shadow:0 0 0 3px rgba(196,18,48,0.15); }
+                .fi-readonly { border-style:dashed; opacity:0.65; }
                 .fi-icon {
                     display:flex; align-items:center; justify-content:center;
                     width:44px; flex-shrink:0;
-                    color:#ff007f; font-size:0.85rem;
-                    border-right:1px solid rgba(255,255,255,0.05);
-                    background:rgba(255,0,127,0.05);
+                    color:#C41230; font-size:0.85rem;
+                    border-right:1px solid rgba(160,160,163,0.14);
+                    background:rgba(196,18,48,0.08);
                 }
                 .fi-inner { flex:1; padding:10px 14px; min-width:0; position:relative; }
                 .fi-label {
                     display:block;
-                    font-family:'Rajdhani',sans-serif; font-size:0.78rem; font-weight:700;
-                    text-transform:uppercase; letter-spacing:1px; color:#555;
+                    font-family:var(--font-sans); font-size:0.78rem; font-weight:600;
+                    letter-spacing:0.02em; color:#A0A0A3;
                     transition:all 0.2s; margin-bottom:4px;
                 }
-                .fi-label-up { color:#ff007f; font-size:0.68rem; }
-                .fi-req { color:#ff007f; margin-left:2px; }
+                .fi-label-up { color:#C41230; font-size:0.72rem; }
+                .fi-req { color:#C41230; margin-left:2px; }
                 .fi-input {
                     width:100%; background:none; border:none; outline:none;
-                    color:#e0e0e0; font-size:0.88rem; font-family:'Inter',sans-serif;
+                    color:#e0e0e0; font-size:0.88rem; font-family:var(--font-sans);
                     padding:0; transition:color 0.2s;
                 }
                 .fi-input:disabled { color:#555; cursor:not-allowed; }
                 .fi-lock-badge {
                     align-self:center; margin-right:10px;
-                    font-size:0.6rem; font-weight:700; letter-spacing:1px; color:#444;
+                    font-family:var(--font-tech); font-size:0.68rem; font-weight:700; letter-spacing:0.08em; color:#A0A0A3;
                     background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06);
                     border-radius:4px; padding:2px 6px; white-space:nowrap; flex-shrink:0;
                 }
                 .fi-role-display {
                     display:flex; align-items:center; gap:7px;
-                    font-family:'Rajdhani',sans-serif; font-size:0.9rem; font-weight:700;
-                    letter-spacing:1px;
+                    font-family:var(--font-tech); font-size:0.95rem; font-weight:700;
+                    letter-spacing:0.06em;
                 }
 
                 /* Pill Select */
@@ -703,15 +701,15 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                     display:flex; align-items:center; justify-content:center;
                     font-size:0.85rem; flex-shrink:0;
                 }
-                .ps-label { flex:1; font-family:'Rajdhani',sans-serif; font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#bbb; }
-                .ps-val-badge { font-size:0.7rem; font-weight:700; letter-spacing:1px; border-radius:5px; padding:2px 8px; }
+                .ps-label { flex:1; font-family:var(--font-sans); font-size:0.85rem; font-weight:600; letter-spacing:0.02em; color:#D1D1D4; }
+                .ps-val-badge { font-family:var(--font-tech); font-size:0.76rem; font-weight:700; letter-spacing:0.06em; border-radius:5px; padding:2px 8px; }
                 .ps-pills { display:flex; gap:8px; flex-wrap:wrap; }
                 .ps-pill {
                     display:flex; align-items:center; gap:5px;
                     padding:6px 14px; border-radius:20px;
                     background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);
-                    color:#666; font-size:0.78rem; font-weight:600;
-                    cursor:pointer; transition:all 0.2s; font-family:'Inter',sans-serif;
+                    color:#A0A0A3; font-size:0.78rem; font-weight:600;
+                    cursor:pointer; transition:all 0.2s; font-family:var(--font-tech); letter-spacing:0.04em;
                 }
                 .ps-pill:hover { border-color:rgba(255,255,255,0.2); color:#aaa; }
                 .ps-pill-active {
@@ -725,99 +723,99 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                 /* Away hero */
                 .epm-away-hero {
                     display:flex; align-items:center; gap:16px;
-                    background:rgba(34,197,94,0.05);
-                    border:1px solid rgba(34,197,94,0.2);
+                    background:rgba(160,160,163,0.08);
+                    border:1px solid rgba(160,160,163,0.25);
                     border-radius:16px; padding:22px 24px;
                     position:relative; overflow:hidden;
                     transition:all 0.4s;
                     margin-bottom:16px;
                 }
                 .epm-away-hero.is-away {
-                    background:rgba(239,68,68,0.06);
-                    border-color:rgba(239,68,68,0.3);
+                    background:rgba(196,18,48,0.1);
+                    border-color:rgba(196,18,48,0.45);
                 }
                 .epm-away-glow {
                     position:absolute; top:-40px; right:-40px;
                     width:120px; height:120px; border-radius:50%;
-                    background:rgba(34,197,94,0.12);
+                    background:rgba(160,160,163,0.12);
                     transition:background 0.4s;
                     pointer-events:none;
                 }
-                .is-away .epm-away-glow { background:rgba(239,68,68,0.15); }
-                .epm-away-state-icon { font-size:1.8rem; color:#22c55e; flex-shrink:0; transition:color 0.3s; }
-                .is-away .epm-away-state-icon { color:#ef4444; }
+                .is-away .epm-away-glow { background:rgba(196,18,48,0.18); }
+                .epm-away-state-icon { font-size:1.8rem; color:#FFFFFF; flex-shrink:0; transition:color 0.3s; }
+                .is-away .epm-away-state-icon { color:#C41230; }
                 .epm-away-state-text { flex:1; }
-                .epm-away-title { display:block; font-family:'Rajdhani',sans-serif; font-size:1rem; font-weight:700; color:#e0e0e0; }
-                .epm-away-sub   { font-size:0.75rem; color:#666; margin-top:3px; }
+                .epm-away-title { display:block; font-family:var(--font-sans); font-size:0.95rem; font-weight:600; color:#FFFFFF; }
+                .epm-away-sub   { font-family:var(--font-sans); font-size:0.78rem; color:#A0A0A3; margin-top:3px; }
 
                 /* Big toggle */
                 .epm-big-toggle { position:relative; display:inline-block; flex-shrink:0; cursor:pointer; }
                 .epm-big-toggle input { opacity:0; width:0; height:0; position:absolute; }
                 .epm-bt-track {
                     display:block; width:72px; height:36px;
-                    background:rgba(255,255,255,0.06);
-                    border:1px solid rgba(255,255,255,0.12);
+                    background:rgba(160,160,163,0.1);
+                    border:1px solid rgba(160,160,163,0.24);
                     border-radius:18px; position:relative;
                     transition:all 0.4s;
                 }
                 .epm-big-toggle input:checked + .epm-bt-track {
-                    background:rgba(239,68,68,0.2);
-                    border-color:rgba(239,68,68,0.5);
-                    box-shadow:0 0 16px rgba(239,68,68,0.3);
+                    background:rgba(196,18,48,0.25);
+                    border-color:#C41230;
+                    box-shadow:0 0 16px rgba(196,18,48,0.35);
                 }
                 .epm-bt-thumb {
                     position:absolute; top:3px; left:3px;
                     width:28px; height:28px; border-radius:50%;
-                    background:#444; transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+                    background:#A0A0A3; transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
                 }
                 .epm-big-toggle input:checked + .epm-bt-track .epm-bt-thumb {
                     transform:translateX(36px);
-                    background:#ef4444;
-                    box-shadow:0 0 12px rgba(239,68,68,0.7);
+                    background:#C41230;
+                    box-shadow:0 0 12px rgba(196,18,48,0.7);
                 }
                 .epm-bt-labels {
                     position:absolute; top:0; bottom:0; left:0; right:0;
                     display:flex; align-items:center; justify-content:space-between;
                     padding:0 8px 0 34px;
-                    font-size:0.55rem; font-weight:800; letter-spacing:1px; color:#666;
+                    font-size:0.55rem; font-weight:800; letter-spacing:1px; color:#A0A0A3;
                     transition:all 0.3s; user-select:none;
                 }
-                .epm-big-toggle input:checked + .epm-bt-track .epm-bt-labels { padding:0 34px 0 8px; color:#ef4444; }
+                .epm-big-toggle input:checked + .epm-bt-track .epm-bt-labels { padding:0 34px 0 8px; color:#FFFFFF; }
 
                 /* Route card */
                 .epm-route-card {
-                    background:rgba(239,68,68,0.05);
-                    border:1px solid rgba(239,68,68,0.2);
+                    background:rgba(196,18,48,0.08);
+                    border:1px solid rgba(196,18,48,0.35);
                     border-radius:12px; padding:18px;
                 }
                 .epm-route-label {
                     display:flex; align-items:center; gap:8px;
-                    font-family:'Rajdhani',sans-serif; font-size:0.75rem; font-weight:700;
-                    text-transform:uppercase; letter-spacing:1px;
-                    color:#ef4444; margin-bottom:10px;
+                    font-family:var(--font-sans); font-size:0.8rem; font-weight:600;
+                    letter-spacing:0.02em;
+                    color:#C41230; margin-bottom:10px;
                 }
                 .epm-route-select {
                     width:100%; padding:11px 14px;
-                    background:rgba(0,0,0,0.3);
-                    border:1px solid rgba(239,68,68,0.3); border-radius:9px;
-                    color:#e0e0e0; font-size:0.87rem;
+                    background:#0B0D0E;
+                    border:1px solid rgba(196,18,48,0.4); border-radius:9px;
+                    color:#FFFFFF; font-size:0.87rem;
                     cursor:pointer; box-sizing:border-box;
                     transition:all 0.25s;
                 }
                 .epm-route-select:focus {
-                    outline:none; border-color:#ef4444;
-                    box-shadow:0 0 0 3px rgba(239,68,68,0.12);
+                    outline:none; border-color:#C41230;
+                    box-shadow:0 0 0 3px rgba(196,18,48,0.18);
                 }
-                .epm-route-select option { background:#12121e; color:#e0e0e0; }
+                .epm-route-select option { background:#141618; color:#FFFFFF; }
 
                 /* Error */
                 .epm-error {
                     display:flex; align-items:center; gap:10px;
                     margin-top:16px; padding:14px 16px;
-                    background:rgba(239,68,68,0.08);
-                    border:1px solid rgba(239,68,68,0.3);
-                    border-left:3px solid #ef4444;
-                    color:#ff8080; border-radius:10px;
+                    background:rgba(196,18,48,0.12);
+                    border:1px solid rgba(196,18,48,0.4);
+                    border-left:3px solid #C41230;
+                    color:#FFFFFF; border-radius:10px;
                     font-size:0.83rem; line-height:1.5;
                 }
 
@@ -832,16 +830,16 @@ const EditProfileModal = ({ user, isOpen, onClose, onSuccess }) => {
                 .epm-btn-cancel {
                     padding:10px 22px; border-radius:10px;
                     background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
-                    color:#888; font-family:'Rajdhani',sans-serif; font-size:0.8rem;
-                    font-weight:700; text-transform:uppercase; letter-spacing:1px;
+                    color:#A0A0A3; font-family:var(--font-sans); font-size:0.84rem;
+                    font-weight:600; letter-spacing:0.02em;
                     cursor:pointer; transition:all 0.25s;
                 }
-                .epm-btn-cancel:hover { background:rgba(255,255,255,0.08); color:#bbb; }
+                .epm-btn-cancel:hover { background:rgba(255,255,255,0.08); color:#FFFFFF; }
                 .epm-btn-save {
                     display:flex; align-items:center; gap:8px;
                     padding:10px 26px; border-radius:10px; border:none;
-                    color:#fff; font-family:'Rajdhani',sans-serif; font-size:0.8rem;
-                    font-weight:700; text-transform:uppercase; letter-spacing:1px;
+                    color:#fff; font-family:var(--font-sans); font-size:0.84rem;
+                    font-weight:600; letter-spacing:0.02em;
                     cursor:pointer; transition:all 0.3s;
                 }
                 .epm-btn-save:hover:not(:disabled) { filter:brightness(1.15); transform:translateY(-1px); }

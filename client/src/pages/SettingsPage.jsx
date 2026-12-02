@@ -101,7 +101,7 @@ const SettingsPage = () => {
                                     <span className="setting-desc">Choose the main accent color for buttons and links.</span>
                                 </div>
                                 <div className="color-swatches">
-                                    {['blue', 'purple', 'green'].map((color) => (
+                                    {['cherry', 'crimson', 'smoke'].map((color) => (
                                         <div
                                             key={color}
                                             className={`color-swatch swatch-${color} ${settings.appearance.accentColor === color ? 'active' : ''}`}

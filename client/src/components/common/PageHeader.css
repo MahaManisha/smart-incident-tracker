@@ -1,4 +1,4 @@
-/* Infinitum Cyber PageHeader Theme */
+/* Infinitum Enterprise PageHeader Theme */
 .page-header-wrapper {
     display: flex;
     align-items: center;
@@ -7,6 +7,17 @@
     padding-bottom: 16px;
     border-bottom: 1px solid var(--border-color);
     min-height: 56px;
+    position: relative;
+}
+
+.page-header-wrapper::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 88px;
+    height: 2px;
+    background: var(--primary-color);
 }
 
 .page-header-content {
@@ -18,22 +29,22 @@
 .page-header-title {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: 1.8rem;
-    font-weight: 800;
-    color: #fff;
+    font-size: 1.7rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
     text-transform: uppercase;
-    letter-spacing: 1px;
-    text-shadow: var(--shadow-glow);
+    letter-spacing: 0.06em;
+    line-height: 1.25;
 }
 
 .page-header-description {
     margin: 0;
     font-family: var(--font-sans);
     font-size: 0.9rem;
-    color: var(--text-secondary);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    color: var(--text-tertiary);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+    letter-spacing: 0.01em;
 }
 
 .page-header-actions {

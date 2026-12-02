@@ -1,23 +1,23 @@
-/* IncidentDocuments.css - Premium Glassmorphism */
+/* IncidentDocuments.css - Jet Black + Smoke Grey + Cherry Red */
 
 .incident-documents-view,
 .incident-documents-form,
 .incident-documents-empty {
-    background: var(--glass-bg);
+    background: var(--bg-secondary);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     padding: 24px;
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-md);
     margin-top: 24px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .incident-documents-view:hover,
 .incident-documents-form:focus-within {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-    border-color: rgba(147, 197, 253, 0.4);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
 }
 
 .doc-header,
@@ -26,7 +26,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
-    border-bottom: 2px dashed rgba(226, 232, 240, 0.8);
+    border-bottom: 1px solid var(--border-subtle);
     padding-bottom: 16px;
 }
 
@@ -38,33 +38,34 @@
     gap: 12px;
     color: var(--text-primary);
     font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 1.25rem;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.05em;
+    font-size: 1.05rem;
 }
 
 .doc-meta {
     font-size: 0.85rem;
-    color: var(--slate-500);
-    margin-bottom: 24px;
+    color: var(--text-tertiary);
+    margin-bottom: 20px;
     display: flex;
     gap: 16px;
     font-weight: 600;
 }
 
 .doc-section {
-    margin-bottom: 24px;
-    background: rgba(255, 255, 255, 0.02);
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px dashed var(--border-color);
+    margin-bottom: 20px;
+    background: var(--bg-primary);
+    padding: 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
 }
 
 .doc-section h4 {
-    margin: 0 0 12px 0;
-    color: var(--slate-600);
-    font-size: 0.8rem;
+    margin: 0 0 10px 0;
+    color: var(--text-tertiary);
+    font-size: 0.78rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     font-weight: 800;
 }
 
@@ -73,60 +74,60 @@
     line-height: 1.7;
     color: var(--text-secondary);
     white-space: pre-line;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
 }
 
 .attachment-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 16px;
-    margin-top: 16px;
+    gap: 14px;
+    margin-top: 14px;
 }
 
 .attachment-card {
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     padding: 12px;
     display: flex;
     align-items: center;
     gap: 12px;
-    background: rgba(255, 255, 255, 0.03);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    background: var(--bg-primary);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     box-shadow: var(--shadow-sm);
 }
 
 .attachment-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
-    border-color: var(--blue-300);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
 }
 
 .file-icon {
-    font-size: 1.75rem;
-    color: var(--slate-400);
-    background: var(--slate-50);
+    font-size: 1.65rem;
+    color: var(--text-tertiary);
+    background: var(--bg-tertiary);
     padding: 8px;
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
 }
 
 .file-icon.pdf {
-    color: #e11d48;
-    background: #fff1f2;
+    color: var(--primary-color);
+    background: rgba(196, 18, 48, 0.14);
 }
 
 .file-icon.word {
-    color: #2563eb;
-    background: #eff6ff;
+    color: var(--color-white);
+    background: rgba(160, 160, 163, 0.16);
 }
 
 .file-icon.image {
-    color: #10b981;
-    background: #ecfdf5;
+    color: var(--color-smoke-grey);
+    background: rgba(160, 160, 163, 0.12);
 }
 
 .file-icon.video {
-    color: #8b5cf6;
-    background: #f5f3ff;
+    color: #F4A8B5;
+    background: rgba(196, 18, 48, 0.1);
 }
 
 .attachment-info {
@@ -148,34 +149,34 @@
 
 .attachment-size {
     font-size: 0.75rem;
-    color: var(--slate-500);
+    color: var(--text-tertiary);
     font-weight: 500;
 }
 
 .download-btn {
-    color: var(--slate-400);
+    color: var(--text-tertiary);
     padding: 8px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     transition: all 0.2s;
     background: transparent;
 }
 
 .download-btn:hover {
-    color: var(--blue-600);
-    background: var(--blue-50);
+    color: var(--color-white);
+    background: var(--primary-color);
 }
 
 .empty-content {
     text-align: center;
-    padding: 40px;
-    color: var(--slate-500);
+    padding: 36px;
+    color: var(--text-tertiary);
 }
 
 .empty-icon {
-    font-size: 3rem;
-    color: var(--slate-300);
-    margin-bottom: 16px;
-    opacity: 0.8;
+    font-size: 2.8rem;
+    color: var(--primary-color);
+    margin-bottom: 14px;
+    opacity: 0.85;
 }
 
 /* Form Styles */
@@ -183,27 +184,27 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: var(--slate-100);
+    background: var(--bg-tertiary);
     padding: 6px 12px;
     border-radius: 20px;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
-    color: var(--slate-700);
+    color: var(--text-primary);
     margin-right: 8px;
     margin-bottom: 8px;
-    border: 1px solid rgba(226, 232, 240, 0.8);
+    border: 1px solid var(--border-color);
 }
 
 .file-chip.new {
-    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-    color: var(--emerald-700);
-    border-color: rgba(16, 185, 129, 0.2);
+    background: rgba(196, 18, 48, 0.15);
+    color: var(--color-white);
+    border-color: rgba(196, 18, 48, 0.45);
 }
 
 .file-chip button {
     background: none;
     border: none;
-    color: var(--slate-400);
+    color: var(--text-tertiary);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -214,8 +215,8 @@
 }
 
 .file-chip button:hover {
-    color: var(--danger-color);
-    background: rgba(239, 68, 68, 0.1);
+    color: var(--primary-color);
+    background: var(--primary-subtle);
 }
 
 .upload-box {
@@ -230,18 +231,18 @@
     align-items: center;
     gap: 10px;
     padding: 10px 20px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px dashed var(--border-color);
-    border-radius: 12px;
+    background: var(--bg-tertiary);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 700;
     color: var(--text-secondary);
     transition: all 0.2s;
 }
 
 .upload-label:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--bg-elevated);
     border-style: solid;
     border-color: var(--primary-color);
     color: var(--text-primary);
@@ -252,7 +253,7 @@
 }
 
 .upload-hint {
-    font-size: 0.85rem;
-    color: var(--slate-400);
+    font-size: 0.84rem;
+    color: var(--text-tertiary);
     font-weight: 500;
 }

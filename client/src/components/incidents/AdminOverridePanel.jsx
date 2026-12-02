@@ -117,7 +117,7 @@ const AdminOverridePanel = ({ incident, onUpdate }) => {
             <div
                 className="card-header-dense cursor-pointer"
                 onClick={() => setIsExpanded(!isExpanded)}
-                style={{ backgroundColor: '#fff0f0', borderBottom: isExpanded ? '1px solid var(--border-color)' : 'none' }}
+                style={{ backgroundColor: 'rgba(196, 18, 48, 0.14)', borderBottom: isExpanded ? '1px solid var(--border-color)' : 'none' }}
             >
                 <h3 className="card-title-dense text-danger">
                     <FaShieldAlt /> Admin Overrides
@@ -126,7 +126,7 @@ const AdminOverridePanel = ({ incident, onUpdate }) => {
             </div>
 
             {isExpanded && (
-                <div className="card-body-dense bg-gray-50">
+                <div className="card-body-dense bg-tertiary">
                     <p className="text-xs text-secondary mb-4">
                         <FaExclamationTriangle className="text-warning mr-1" />
                         Warning: These actions bypass standard checks and will be strictly audited.

@@ -168,7 +168,7 @@ const TeamsPage = () => {
                             title={`${member.name} ${team.lead && (member._id === team.lead._id || member._id === team.lead) ? '(Lead)' : ''
                               }`}
                             style={{
-                              backgroundColor: `hsl(${(idx * 137) % 360}, 70%, 50%)`, // Unique color per user roughly
+                              backgroundColor: idx % 2 === 0 ? '#C41230' : '#25282C',
                               marginLeft: idx === 0 ? 0 : '-10px'
                             }}
                           >

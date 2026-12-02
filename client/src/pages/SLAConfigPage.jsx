@@ -98,11 +98,11 @@ const SLAConfigPage = () => {
     if (!isAdmin) {
         return (
             <Layout>
-                <div className="min-h-[600px] flex items-center justify-center bg-gray-50">
-                    <div className="text-center p-8 bg-white rounded-lg shadow-sm max-w-md mx-auto">
-                        <FaShieldAlt className="mx-auto text-4xl mb-4 text-gray-400" />
-                        <h2 className="text-xl font-bold text-gray-900 mb-2">Access Restricted</h2>
-                        <p className="text-gray-500">Only Administrators can manage SLA Policies.</p>
+                <div className="min-h-[600px] flex items-center justify-center bg-primary">
+                    <div className="text-center p-8 card max-w-md mx-auto">
+                        <FaShieldAlt className="mx-auto text-4xl mb-4 text-primary-color" />
+                        <h2 className="text-xl font-bold text-primary mb-2">Access Restricted</h2>
+                        <p className="text-secondary">Only Administrators can manage SLA Policies.</p>
                     </div>
                 </div>
             </Layout>
@@ -114,16 +114,16 @@ const SLAConfigPage = () => {
             <div className="sla-config-page min-h-screen bg-transparent">
                 {/* Header Section - Only show in LIST mode */}
                 {viewMode === 'LIST' && (
-                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 border-b border-gray-200 pb-6">
+                    <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px', marginBottom: '28px' }}>
                         <div>
-                            <h1 className="text-2xl font-bold text-gray-900 tracking-tight flex items-center">
-                                <FaShieldAlt className="mr-3 text-blue-600" size={24} />
+                            <h1 className="page-title" style={{ display: 'flex', alignItems: 'center', fontSize: '1.8rem' }}>
+                                <FaShieldAlt style={{ marginRight: '12px', color: 'var(--primary-color)' }} size={24} />
                                 SLA Policies
                             </h1>
-                            <p className="text-sm text-gray-500 mt-2 max-w-2xl leading-relaxed ml-9">
+                            <p className="page-description" style={{ marginTop: '8px', maxWidth: '640px' }}>
                                 Define response and resolution rules that govern how incidents are handled across the system.
                             </p>
-                            <div className="flex items-center gap-3 mt-4 ml-9">
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '14px', flexWrap: 'wrap' }}>
                                 <span className="sla-badge-cyan">
                                     Admin Only
                                 </span>
@@ -135,14 +135,13 @@ const SLAConfigPage = () => {
                                 </span>
                             </div>
                         </div>
-                        <div className="flex-shrink-0 mb-1">
+                        <div className="new-policy-btn-wrapper" style={{ flexShrink: 0 }}>
                             <Button
                                 variant="primary"
                                 onClick={handleCreate}
-                                icon={<FaPlus />}
-                                className="whitespace-nowrap shadow-sm"
+                                className="whitespace-nowrap new-policy-btn"
                             >
-                                New Policy
+                                <FaPlus className="new-policy-icon" />New Policy
                             </Button>
                         </div>
                     </div>
@@ -151,11 +150,11 @@ const SLAConfigPage = () => {
                 {/* Main Content Area */}
                 <div className="bg-transparent">
                     {viewMode === 'LIST' ? (
-                        <div className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+                        <div className="card" style={{ padding: '16px' }}>
                             {loading && slaPolicies.length === 0 ? (
-                                <div className="p-12 text-center">
-                                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
-                                    <p className="mt-4 text-gray-500 text-sm">Loading policies...</p>
+                                <div className="p-xl text-center">
+                                    <div className="spinner mx-auto"></div>
+                                    <p className="mt-md text-tertiary text-sm">Loading policies...</p>
                                 </div>
                             ) : (
                                 <SLAList

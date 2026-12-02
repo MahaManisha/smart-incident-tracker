@@ -358,10 +358,10 @@ const IncidentKnowledgeBasePage = () => {
               <div className="no-selection">
                 <div style={{ textAlign: 'center' }}>
                   <p className="select-prompt-icon"><FaClipboardCheck /></p>
-                  <p style={{ fontSize: '1.25rem', fontWeight: '500', color: '#4a5568', marginBottom: '0.5rem' }}>
+                  <p style={{ fontSize: '1.25rem', fontWeight: '600', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
                     Select an entry
                   </p>
-                  <p style={{ fontSize: '0.95rem', color: '#718096' }}>
+                  <p style={{ fontSize: '0.95rem', color: 'var(--text-tertiary)' }}>
                     Resolved incidents and documentation details will be shown here
                   </p>
                 </div>

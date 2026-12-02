@@ -4,7 +4,7 @@ import Button from '../components/common/Button';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { getEscalationPolicies, createEscalationPolicy, deleteEscalationPolicy } from '../api/escalationApi';
 import { toast } from 'react-toastify';
-import { FaProjectDiagram, FaPlus, FaTrashAlt, FaCodeBranch } from 'react-icons/fa';
+import { FaProjectDiagram, FaPlus, FaTrashAlt, FaCodeBranch, FaClock, FaArrowRight, FaUserShield, FaBolt, FaHourglassHalf } from 'react-icons/fa';
 import './EscalationPolicyPage.css';
 
 const EscalationPolicyPage = () => {
@@ -137,7 +137,7 @@ const EscalationPolicyPage = () => {
     const renderConditionInput = (condition, index) => {
         if (condition.operator === 'IS_WEEKEND') {
             return (
-                <span className="text-sm font-bold text-gray-400 bg-gray-100 px-3 py-2 rounded border border-gray-200 w-full inline-block">
+                <span className="text-sm font-bold text-tertiary bg-tertiary px-3 py-2 rounded border w-full inline-block">
                     [Automatic Match Rule]
                 </span>
             );
@@ -161,15 +161,18 @@ const EscalationPolicyPage = () => {
         <Layout>
             <div className="escalation-page">
                 <div className="page-header">
-                    <div>
-                        <h1 className="page-title flex items-center gap-2"><FaProjectDiagram /> Visual Policy Builder</h1>
+                    <div className="page-header-text">
+                        <h1 className="page-title">
+                            <FaProjectDiagram className="page-title-icon" />
+                            Visual Policy Builder
+                        </h1>
                         <p className="page-description">Design complex IF/THEN routing paradigms and SLA overrides.</p>
                     </div>
-                    <div>
+                    <div className="page-header-actions">
                         {showForm ? (
                             <Button onClick={() => setShowForm(false)} variant="secondary" className="cancel-btn">Cancel Builder</Button>
                         ) : (
-                            <Button onClick={() => setShowForm(true)} className="create-btn"><FaPlus style={{marginRight: '8px'}}/> Create Rule Array</Button>
+                            <Button variant="primary" onClick={() => setShowForm(true)} className="create-btn"><FaPlus className="create-btn-icon" />Create Rule Array</Button>
                         )}
                     </div>
                 </div>
@@ -326,55 +329,128 @@ const EscalationPolicyPage = () => {
                                 <p>Create complex condition arrays to govern your alert paths.</p>
                             </div>
                         )}
-                        {policies.map(policy => (
-                            <div key={policy._id} className="premium-policy-card">
-                                <div className="policy-card-header">
-                                    <div className="policy-info">
-                                        <h2>
-                                            {policy.name} {policy.isDefault && <span className="default-badge">Global Default</span>}
-                                        </h2>
-                                        {policy.description && <p>{policy.description}</p>}
-                                    </div>
-                                    <button type="button" className="card-delete-btn" onClick={() => handleDeletePolicy(policy._id)} title="Delete Policy">
-                                        <FaTrashAlt />
-                                    </button>
-                                </div>
-                                <div className="policy-card-body">
-                                    {/* Show Conditions */}
-                                    {policy.conditions && policy.conditions.length > 0 && (
-                                        <div className="conditions-preview">
-                                            <div className="conditions-title">If Matches {policy.routingLogic}:</div>
-                                            <div className="conditions-tags">
-                                                {policy.conditions.map((c, i) => (
-                                                    <span key={i} className="condition-tag">
-                                                        <strong>{c.field}</strong> {c.operator.toLowerCase().replace('_',' ')} <strong>{c.value}</strong>
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    )}
+                        {policies.map((policy, policyIndex) => {
+                            const ruleNumber = String(policyIndex + 1).padStart(2, '0');
+                            const hasConditions = policy.conditions && policy.conditions.length > 0;
 
-                                    {/* Timeline preview */}
-                                    <div className="timeline-preview">
-                                        <div className="timeline-line"></div>
-                                        {policy.levels.map((l, i) => (
-                                            <div key={i} className="timeline-item premium-timeline">
-                                                <div className="level-num">
-                                                    {l.levelNumber}
+                            return (
+                                <div key={policy._id} className="premium-policy-card">
+                                    <div className="policy-card-header">
+                                        <div className="policy-info">
+                                            <div className="policy-title-row">
+                                                <span className="rule-index-badge">RULE {ruleNumber}</span>
+                                                <h2>{policy.name}</h2>
+                                                {policy.isDefault && <span className="default-badge">Global Default</span>}
+                                            </div>
+                                            {policy.description && <p className="policy-description">{policy.description}</p>}
+                                        </div>
+                                        <button
+                                            type="button"
+                                            className="card-delete-btn"
+                                            onClick={() => handleDeletePolicy(policy._id)}
+                                            title="Delete Policy"
+                                            aria-label={`Delete ${policy.name}`}
+                                        >
+                                            <FaTrashAlt />
+                                        </button>
+                                    </div>
+
+                                    <div className="policy-card-body">
+                                        {/* Show Conditions */}
+                                        {hasConditions && (
+                                            <div className="conditions-preview">
+                                                <div className="conditions-title">
+                                                    <FaCodeBranch className="conditions-icon" />
+                                                    If Matches {policy.routingLogic}:
                                                 </div>
-                                                <div className="level-details">
-                                                    {l.escalateAfterMinutes === 0 ? (
-                                                        <span className="immediate-bypass">⚡ IMMEDIATE BYPASS to {l.escalateToRole}</span>
-                                                    ) : (
-                                                        <span>Escalate to <strong>{l.escalateToRole}</strong> after {l.escalateAfterMinutes} min</span>
-                                                    )}
+                                                <div className="conditions-tags">
+                                                    {policy.conditions.map((c, i) => (
+                                                        <span key={i} className="condition-tag">
+                                                            <strong>{c.field}</strong> {c.operator.toLowerCase().replace('_', ' ')} <strong>{c.value}</strong>
+                                                        </span>
+                                                    ))}
                                                 </div>
                                             </div>
-                                        ))}
+                                        )}
+
+                                        {/* Escalation Rules Stack */}
+                                        <div className="escalation-rules-stack">
+                                            {policy.levels.map((l, i) => {
+                                                const isImmediate = l.escalateAfterMinutes === 0;
+                                                const unitLabel = l.escalateAfterMinutes === 1 ? 'Minute' : 'Minutes';
+                                                const triggerLabel = isImmediate
+                                                    ? 'Immediate Trigger'
+                                                    : hasConditions
+                                                        ? `${policy.name} (${policy.routingLogic})`
+                                                        : 'Time Delay';
+                                                const delayText = isImmediate
+                                                    ? '0 Minutes (Immediate)'
+                                                    : `${l.escalateAfterMinutes} ${unitLabel}`;
+                                                const flowTriggerText = isImmediate ? 'IMMEDIATE' : 'TIME DELAY';
+                                                const flowDelayText = isImmediate
+                                                    ? '0 MINUTES'
+                                                    : `${l.escalateAfterMinutes} ${unitLabel.toUpperCase()}`;
+
+                                                return (
+                                                    <div key={i} className="escalation-rule-tier">
+                                                        {policy.levels.length > 1 && (
+                                                            <div className="tier-header">
+                                                                <span className="tier-badge">TIER {String(l.levelNumber).padStart(2, '0')}</span>
+                                                            </div>
+                                                        )}
+
+                                                        <div className="rule-blocks-grid">
+                                                            <div className="rule-block">
+                                                                <span className="rule-block-label">WHEN</span>
+                                                                <span className="rule-block-value">{triggerLabel}</span>
+                                                            </div>
+
+                                                            <div className="rule-block">
+                                                                <span className="rule-block-label">AFTER</span>
+                                                                <span className="rule-block-value rule-block-accent">{delayText}</span>
+                                                            </div>
+
+                                                            <div className="rule-block">
+                                                                <span className="rule-block-label">THEN</span>
+                                                                <span className="rule-block-value">
+                                                                    {isImmediate ? 'Bypass SLA to ' : 'Escalate to '}
+                                                                    <strong className="rule-target-role">{l.escalateToRole}</strong>
+                                                                </span>
+                                                            </div>
+                                                        </div>
+
+                                                        <div className="rule-flow-bar" aria-label="Escalation rule flow">
+                                                            <div className="flow-node">
+                                                                {isImmediate ? (
+                                                                    <FaBolt className="flow-node-icon flow-node-icon-accent" />
+                                                                ) : (
+                                                                    <FaClock className="flow-node-icon" />
+                                                                )}
+                                                                <span>{flowTriggerText}</span>
+                                                            </div>
+
+                                                            <FaArrowRight className="flow-arrow" aria-hidden="true" />
+
+                                                            <div className="flow-node flow-node-highlight">
+                                                                <FaHourglassHalf className="flow-node-icon flow-node-icon-accent" />
+                                                                <span>{flowDelayText}</span>
+                                                            </div>
+
+                                                            <FaArrowRight className="flow-arrow" aria-hidden="true" />
+
+                                                            <div className="flow-node flow-node-target">
+                                                                <FaUserShield className="flow-node-icon flow-node-icon-accent" />
+                                                                <span>ESCALATE TO <strong className="flow-role-accent">{l.escalateToRole}</strong></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
                 )}
             </div>

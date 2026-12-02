@@ -1,6 +1,6 @@
-/* ===== Infinitum Cyber Dashboard - Premium UI Upgrade ===== */
+/* ===== Infinitum Enterprise Dashboard ===== */
 
-/* High-Fidelity Cyberpunk Background System */
+/* Subtle Background System */
 .cyber-dashboard-bg {
     position: fixed;
     top: 0;
@@ -10,7 +10,7 @@
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
-    background-color: #050508;
+    background-color: var(--bg-primary);
 }
 
 .cyber-grid {
@@ -19,12 +19,12 @@
     height: 200%;
     top: -50%;
     left: -50%;
-    background-image: 
-        linear-gradient(to right, rgba(255, 0, 127, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+    background-image:
+        linear-gradient(to right, rgba(160, 160, 163, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(160, 160, 163, 0.04) 1px, transparent 1px);
     background-size: 60px 60px;
     transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
-    animation: gridMove 20s linear infinite;
+    animation: gridMove 24s linear infinite;
     transform-origin: center;
 }
 
@@ -36,32 +36,32 @@
 .glow-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(100px);
-    opacity: 0.4;
-    animation: pulseGlow 8s infinite alternate ease-in-out;
+    filter: blur(110px);
+    opacity: 0.35;
+    animation: pulseGlow 10s infinite alternate ease-in-out;
 }
 
 .orb-1 {
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(255, 0, 127, 0.2), transparent 70%);
+    width: 580px;
+    height: 580px;
+    background: radial-gradient(circle, rgba(196, 18, 48, 0.14), transparent 70%);
     top: -200px;
     left: -200px;
 }
 
 .orb-2 {
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(0, 243, 255, 0.2), transparent 70%);
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(160, 160, 163, 0.1), transparent 70%);
     bottom: -150px;
     right: -100px;
     animation-delay: -4s;
 }
 
 @keyframes pulseGlow {
-    0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
-    50% { transform: scale(1.2) translate(50px, -30px); opacity: 0.5; }
-    100% { transform: scale(0.9) translate(-20px, 40px); opacity: 0.3; }
+    0% { transform: scale(1) translate(0, 0); opacity: 0.25; }
+    50% { transform: scale(1.15) translate(40px, -25px); opacity: 0.4; }
+    100% { transform: scale(0.95) translate(-20px, 35px); opacity: 0.25; }
 }
 
 .scanlines {
@@ -70,11 +70,11 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.25) 51%);
+    background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.18) 51%);
     background-size: 100% 4px;
     pointer-events: none;
     z-index: 2;
-    opacity: 0.6;
+    opacity: 0.2;
 }
 
 .dashboard-page {
@@ -87,7 +87,7 @@
     margin: 0 auto;
     padding: var(--spacing-xl) var(--spacing-lg);
     width: 100%;
-    animation: viewportFadeIn 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: viewportFadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* ===== Dashboard Header ===== */
@@ -106,28 +106,27 @@
     width: 100px;
     height: 2px;
     background: var(--primary-color);
-    box-shadow: 0 0 15px var(--primary-color);
 }
 
 .page-title {
     font-family: var(--font-heading);
-    font-size: 2.8rem;
-    font-weight: 800;
-    color: #fff;
-    text-shadow: 0 0 20px rgba(255, 0, 127, 0.3);
+    font-size: 2.15rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
     margin: 0;
-    letter-spacing: 2px;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
     text-transform: uppercase;
 }
 
 .page-description {
-    color: var(--text-secondary);
-    margin-top: 12px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    opacity: 0.8;
+    font-family: var(--font-sans);
+    color: var(--text-tertiary);
+    margin-top: 8px;
+    font-size: 0.92rem;
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+    letter-spacing: 0.01em;
 }
 
 /* ===== Dashboard Action Cards ===== */
@@ -139,21 +138,21 @@
 }
 
 .dashboard-action-card {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--bg-secondary);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-color);
-    border-radius: 4px;
-    padding: 36px 30px;
+    border-radius: var(--radius-lg);
+    padding: 32px 26px;
     cursor: pointer;
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 24px;
+    gap: 20px;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--shadow-md);
 }
 
 /* Corner Accents for Action Cards */
@@ -162,68 +161,68 @@
     position: absolute;
     top: 0;
     right: 0;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     background: linear-gradient(225deg, var(--primary-color) 0%, transparent 50%);
     opacity: 0;
     transition: 0.3s;
 }
 
 .dashboard-action-card:hover::after {
-    opacity: 0.4;
+    opacity: 0.45;
 }
 
 .dashboard-action-card:hover {
-    transform: translateY(-10px) scale(1.02);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 0, 127, 0.1);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl), 0 0 20px rgba(196, 18, 48, 0.15);
     border-color: var(--primary-color);
-    background: rgba(255, 0, 127, 0.03);
+    background: var(--bg-tertiary);
 }
 
 .action-card-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 4px;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-md);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.8rem;
-    background: rgba(255, 255, 255, 0.03);
+    font-size: 1.55rem;
+    background: var(--bg-tertiary);
     color: var(--primary-color);
-    transition: 0.4s;
+    transition: 0.3s;
     border: 1px solid var(--border-color);
-    box-shadow: inset 0 0 10px rgba(255, 0, 127, 0.1);
 }
 
 .dashboard-action-card:hover .action-card-icon {
     background: var(--primary-color);
-    color: #fff;
+    color: var(--color-white);
     box-shadow: var(--shadow-glow);
-    transform: rotateY(180deg);
+    border-color: transparent;
 }
 
 .dashboard-action-card h3 {
     font-family: var(--font-heading);
-    font-size: 1.3rem;
-    font-weight: 800;
-    color: #fff;
+    font-size: 1.05rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
     margin: 0;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
-    transition: 0.3s;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    transition: 0.25s;
 }
 
 .dashboard-action-card:hover h3 {
     color: var(--primary-color);
-    text-shadow: var(--shadow-glow);
 }
 
 .dashboard-action-card p {
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-    line-height: 1.6;
+    font-family: var(--font-sans);
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-normal);
+    line-height: 1.55;
     margin: 0;
-    opacity: 0.8;
 }
 
 /* ===== Dashboard Sections ===== */
@@ -234,13 +233,13 @@
 }
 
 .dashboard-section {
-    background: rgba(255, 255, 255, 0.01);
-    backdrop-filter: blur(15px);
+    background: var(--bg-secondary);
+    backdrop-filter: blur(16px);
     border: 1px solid var(--border-color);
-    border-radius: 4px;
-    padding: 40px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-    transition: 0.4s;
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    transition: 0.3s;
     position: relative;
 }
 
@@ -252,12 +251,12 @@
     width: 100%;
     height: 2px;
     background: linear-gradient(90deg, var(--primary-color), transparent);
-    opacity: 0.3;
+    opacity: 0.65;
 }
 
 .dashboard-section:hover {
-    border-color: rgba(255, 0, 127, 0.1);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg);
 }
 
 /* ===== Responsive Adaptive Layout ===== */
@@ -268,8 +267,8 @@
 }
 
 @media (max-width: 768px) {
-    .dashboard-page { padding: 24px 16px; }
-    .page-title { font-size: 2.2rem; }
+    .dashboard-page { padding: 20px 14px; }
+    .page-title { font-size: 1.85rem; }
     .dashboard-actions { grid-template-columns: 1fr; gap: var(--spacing-md); }
-    .dashboard-section { padding: 24px; }
+    .dashboard-section { padding: 20px; }
 }

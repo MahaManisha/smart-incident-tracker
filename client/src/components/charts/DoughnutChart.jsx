@@ -12,17 +12,24 @@ const DoughnutChart = ({ data, title, height = 300 }) => {
                 labels: {
                     usePointStyle: true,
                     boxWidth: 8,
-                    padding: 20
+                    padding: 20,
+                    color: '#D1D1D4',
+                    font: {
+                        family: "'Rajdhani', 'Inter', sans-serif",
+                        weight: '600',
+                        size: 13
+                    }
                 }
             },
             title: {
                 display: !!title,
                 text: title,
                 font: {
-                    size: 16,
-                    weight: 'bold'
+                    family: "'Orbitron', 'Inter', sans-serif",
+                    size: 15,
+                    weight: '600'
                 },
-                color: '#1e293b',
+                color: '#FFFFFF',
                 align: 'start'
             },
         },
@@ -31,7 +38,7 @@ const DoughnutChart = ({ data, title, height = 300 }) => {
 
     if (!data || !data.labels || data.labels.length === 0) {
         return (
-            <div style={{ height, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b' }}>
+            <div style={{ height, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#A0A0A3' }}>
                 <p>No data available</p>
             </div>
         );

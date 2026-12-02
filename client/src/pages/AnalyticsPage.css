@@ -1,9 +1,9 @@
-/* ===== Infinitum Cyber Analytics - Premium UI Upgrade ===== */
+/* ===== Infinitum Enterprise Analytics ===== */
 .analytics-page {
     padding: var(--spacing-xl);
     max-width: 1400px;
     margin: 0 auto;
-    animation: viewportFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: viewportFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Header */
@@ -15,6 +15,8 @@
     padding-bottom: 24px;
     border-bottom: 1px solid var(--border-color);
     position: relative;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
 .analytics-header::after {
@@ -22,161 +24,216 @@
     position: absolute;
     bottom: -1px;
     left: 0;
-    width: 120px;
+    width: 110px;
     height: 2px;
     background: var(--primary-color);
-    box-shadow: 0 0 15px var(--primary-color);
 }
 
 .header-title h1 {
     font-family: var(--font-heading);
-    font-size: 2.2rem;
-    font-weight: 800;
-    color: #fff;
-    text-shadow: 0 0 20px rgba(255, 0, 127, 0.3);
+    font-size: 1.9rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
     display: flex;
     align-items: center;
     margin-bottom: 8px;
-    letter-spacing: 1.5px;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
     text-transform: uppercase;
 }
 
 .header-title p {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-family: var(--font-sans);
+    color: var(--text-tertiary);
+    font-size: 0.92rem;
+    font-weight: var(--font-weight-normal);
     margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    opacity: 0.8;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
 }
 
 .export-btn {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 12px 24px;
-    font-weight: 700;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border-color);
-    color: #fff;
-    text-transform: uppercase;
-    font-size: 0.8rem;
-    font-family: var(--font-heading);
+    padding: 12px 22px;
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--radius-md);
+    background: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    color: var(--color-white);
+    font-size: 0.85rem;
+    font-family: var(--font-sans);
+    letter-spacing: 0.02em;
     cursor: pointer;
-    transition: 0.4s;
+    transition: all var(--transition-fast);
 }
 
-.export-btn:hover {
-    background: var(--primary-color);
+.export-btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
     box-shadow: var(--shadow-glow);
-    transform: translateY(-3px);
-    border-color: var(--primary-color);
+    transform: translateY(-2px);
 }
 
 /* Insights Grid */
 .analytics-insights-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: var(--spacing-xl);
-    margin-bottom: 40px;
+    margin-bottom: 36px;
 }
 
 .insight-card {
-    background: rgba(10, 10, 15, 0.7);
-    backdrop-filter: blur(25px);
-    padding: 28px;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    background: var(--bg-secondary);
+    backdrop-filter: blur(20px);
+    padding: 26px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
     display: flex;
     align-items: center;
-    gap: 24px;
-    transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    gap: 20px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     overflow: hidden;
 }
 
 .insight-card:hover {
-    transform: translateY(-10px) rotateX(2deg);
+    transform: translateY(-5px);
     border-color: var(--primary-color);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    box-shadow: var(--shadow-xl);
 }
 
 .insight-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 4px;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-md);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.6rem;
-    transition: 0.4s;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 1.5rem;
+    transition: 0.3s;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    flex-shrink: 0;
 }
 
 .insight-card:hover .insight-icon {
-    transform: scale(1.1) rotate(5deg);
-    box-shadow: 0 0 15px currentColor;
+    transform: scale(1.06);
 }
 
-.insight-icon.total { background: rgba(0, 243, 255, 0.1); color: var(--accent-cyan); }
-.insight-icon.resolved { background: rgba(57, 255, 20, 0.1); color: var(--success-color); }
-.insight-icon.open { background: rgba(255, 62, 62, 0.1); color: var(--danger-color); }
-.insight-icon.sla { background: rgba(188, 19, 254, 0.1); color: #bc13fe; }
+.insight-icon.total { background: rgba(160, 160, 163, 0.14); color: var(--color-smoke-grey); }
+.insight-icon.resolved { background: rgba(255, 255, 255, 0.1); color: var(--color-white); }
+.insight-icon.open { background: rgba(196, 18, 48, 0.18); color: var(--primary-color); border-color: rgba(196, 18, 48, 0.4); }
+.insight-icon.sla { background: rgba(196, 18, 48, 0.12); color: #F4A8B5; }
+
+.insight-content h3 {
+    font-family: var(--font-tech);
+    font-size: 0.85rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-tertiary);
+    letter-spacing: 0.08em;
+    margin: 0 0 4px 0;
+}
 
 .insight-value {
     margin: 4px 0;
-    font-family: var(--font-heading);
-    font-size: 2.8rem;
-    font-weight: 800;
-    color: #fff;
+    font-family: var(--font-tech);
+    font-size: 2.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
     line-height: 1;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
-    animation: holo-flicker 8s infinite;
+    letter-spacing: 0.02em;
+}
+
+.insight-period {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--text-tertiary);
+    display: block;
+}
+
+.insight-trend {
+    display: inline-block;
+    margin-top: 6px;
+    font-family: var(--font-tech);
+    font-size: 0.78rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+}
+
+.insight-trend.trend-good {
+    background: rgba(160, 160, 163, 0.15);
+    color: var(--color-white);
+}
+
+.insight-trend.trend-bad {
+    background: rgba(196, 18, 48, 0.18);
+    color: #F4A8B5;
 }
 
 /* Grid Layout for Charts */
 .analytics-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
+    gap: 28px;
 }
 
 .analytics-card {
-    background: rgba(10, 10, 15, 0.5);
+    background: var(--bg-secondary);
     backdrop-filter: blur(20px);
-    border-radius: 4px;
+    border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
     overflow: hidden;
-    transition: 0.4s;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-md);
+}
+
+.analytics-card.full-width {
+    grid-column: 1 / -1;
 }
 
 .analytics-card:hover {
-    border-color: rgba(255, 0, 127, 0.2);
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg);
 }
 
 .card-header {
-    padding: 24px;
-    background: rgba(255, 255, 255, 0.02);
-    border-bottom: 1px solid var(--border-color);
+    padding: 20px 24px;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .card-header h3 {
     font-family: var(--font-heading);
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: #fff;
+    font-size: 0.95rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-icon {
+    color: var(--primary-color);
 }
 
 .card-body {
-    padding: 32px;
-    background: rgba(0, 0, 0, 0.2);
+    padding: 28px;
+    background: var(--bg-secondary);
+}
+
+.analytics-page-loading {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 @media (max-width: 1024px) {

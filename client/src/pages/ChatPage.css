@@ -143,7 +143,7 @@
     max-height: 250px;
     border-radius: 8px;
     cursor: pointer;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
 }
 
 .chat-screenshot:hover {
@@ -190,18 +190,18 @@
     padding: 8px;
     border-radius: 6px;
     overflow-x: auto;
-    font-family: monospace;
-    font-size: 0.85rem;
+    font-family: var(--font-tech);
+    font-size: 0.9rem;
     margin: 6px 0;
 }
 .markdown-body code {
     background: rgba(0,0,0,0.1);
     padding: 2px 4px;
     border-radius: 3px;
-    font-family: monospace;
+    font-family: var(--font-tech);
 }
-.other-message .markdown-body pre { background: var(--surface-ground); border: 1px solid var(--border-subtle); }
-.other-message .markdown-body code { background: rgba(0,0,0,0.05); }
+.other-message .markdown-body pre { background: var(--bg-primary); border: 1px solid var(--border-subtle); }
+.other-message .markdown-body code { background: rgba(160, 160, 163, 0.12); }
 
 /* Force text color for 'my' messages to override any global markdown themes */
 .my-message .markdown-body,

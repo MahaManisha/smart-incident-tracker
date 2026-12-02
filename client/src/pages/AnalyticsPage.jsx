@@ -150,16 +150,16 @@ const AnalyticsPage = () => {
             {
                 label: 'New Incidents',
                 data: trendCreated,
-                borderColor: '#00f3ff', // Zenith Cyan
-                backgroundColor: 'rgba(0, 243, 255, 0.1)',
+                borderColor: '#C41230', // Cherry Red
+                backgroundColor: 'rgba(196, 18, 48, 0.16)',
                 fill: true,
                 tension: 0.4
             },
             {
                 label: 'Resolved',
                 data: trendResolved,
-                borderColor: '#ff007f', // Shocking Magenta
-                backgroundColor: 'rgba(255, 0, 127, 0.1)',
+                borderColor: '#A0A0A3', // Smoke Grey
+                backgroundColor: 'rgba(160, 160, 163, 0.14)',
                 fill: true,
                 tension: 0.4
             }
@@ -168,12 +168,12 @@ const AnalyticsPage = () => {
 
     // 2. Status Distribution (Doughnut)
     const statusColorMap = {
-        'OPEN': '#00f3ff', // Cyan
-        'IN_PROGRESS': '#bc13fe', // Purple
-        'ASSIGNED': '#ff007f', // Magenta
-        'INVESTIGATING': '#bc13fe',
-        'RESOLVED': '#39ff14', // Neon Green
-        'CLOSED': '#64748b'
+        'OPEN': '#C41230',          // Cherry Red
+        'IN_PROGRESS': '#E05A6D',   // Light Cherry
+        'ASSIGNED': '#A0A0A3',      // Smoke Grey
+        'INVESTIGATING': '#7C7D80', // Mid Grey
+        'RESOLVED': '#FFFFFF',      // Crisp White
+        'CLOSED': '#3A3C40'         // Charcoal Grey
     };
 
     const statusLabels = data.status.length > 0 ? data.status.map(s => s.category) : ['No Data'];
@@ -182,18 +182,18 @@ const AnalyticsPage = () => {
         datasets: [{
             data: data.status.length > 0 ? data.status.map(s => s.count) : [1],
             backgroundColor: data.status.length > 0
-                ? data.status.map(s => statusColorMap[s.category] || '#94a3b8')
-                : ['#e2e8f0'],
+                ? data.status.map(s => statusColorMap[s.category] || '#A0A0A3')
+                : ['#25282C'],
             borderWidth: 0
         }]
     };
 
     // 3. Severity Distribution (Doughnut)
     const severityColorMap = {
-        'CRITICAL': '#ff3e3e', // Red
-        'HIGH': '#ff007f', // Magenta
-        'MEDIUM': '#ffe135', // Yellow
-        'LOW': '#00f3ff' // Cyan
+        'CRITICAL': '#C41230', // Cherry Red
+        'HIGH': '#E05A6D',     // Muted Cherry
+        'MEDIUM': '#A0A0A3',   // Smoke Grey
+        'LOW': '#525458'       // Dark Smoke
     };
 
     const severityLabels = data.severity.length > 0 ? data.severity.map(s => s.category) : ['No Data'];
@@ -202,8 +202,8 @@ const AnalyticsPage = () => {
         datasets: [{
             data: data.severity.length > 0 ? data.severity.map(s => s.count) : [1],
             backgroundColor: data.severity.length > 0
-                ? data.severity.map(s => severityColorMap[s.category] || '#94a3b8')
-                : ['#e2e8f0'],
+                ? data.severity.map(s => severityColorMap[s.category] || '#A0A0A3')
+                : ['#25282C'],
             borderWidth: 0
         }]
     };
@@ -217,7 +217,7 @@ const AnalyticsPage = () => {
             {
                 label: 'Avg Resolution (Hours)',
                 data: data.teams.length > 0 ? data.teams.map(t => t.avgResolutionTimeHours) : [0],
-                backgroundColor: '#bc13fe', // Purple
+                backgroundColor: '#C41230', // Cherry Red
                 borderRadius: 4,
             }
         ]
@@ -230,9 +230,9 @@ const AnalyticsPage = () => {
                 label: 'SLA Compliance (%)',
                 data: data.teams.length > 0 ? data.teams.map(t => t.slaComplianceRate) : [0],
                 backgroundColor: data.teams.length > 0 ? data.teams.map(t =>
-                    t.slaComplianceRate >= 90 ? '#39ff14' :
-                        t.slaComplianceRate >= 75 ? '#ffe135' : '#ff3e3e'
-                ) : ['#e2e8f0'],
+                    t.slaComplianceRate >= 90 ? '#FFFFFF' :
+                        t.slaComplianceRate >= 75 ? '#A0A0A3' : '#C41230'
+                ) : ['#25282C'],
                 borderRadius: 4,
             }
         ]
@@ -255,8 +255,8 @@ const AnalyticsPage = () => {
                             <FaDownload /> {exporting ? 'Exporting...' : 'Export CSV'}
                         </button>
                         <button
-                            className="btn btn-primary export-btn pdf-btn"
-                            style={{ backgroundColor: 'var(--slate-800)', color: 'white', border: 'none' }}
+                            className="btn btn-secondary export-btn pdf-btn"
+                            style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-primary)', border: '1px solid var(--border-color)' }}
                             onClick={() => window.print()}
                         >
                             <FaDownload /> Export PDF

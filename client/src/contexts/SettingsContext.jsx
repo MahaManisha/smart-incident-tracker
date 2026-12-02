@@ -4,8 +4,8 @@ const SettingsContext = createContext();
 
 const defaultSettings = {
     appearance: {
-        theme: 'system', // 'light', 'dark', 'system'
-        accentColor: 'blue', // 'blue', 'purple', 'green'
+        theme: 'dark', // 'light', 'dark', 'system'
+        accentColor: 'cherry', // 'cherry', 'smoke', 'crimson'
         density: 'comfortable', // 'compact', 'comfortable'
     },
     layout: {
@@ -33,12 +33,18 @@ export const SettingsProvider = ({ children }) => {
             if (!savedSettings) return defaultSettings;
 
             const parsed = JSON.parse(savedSettings);
+            const parsedAppearance = { ...(parsed.appearance || {}) };
+
+            // Migrate legacy default accent colors to the Infinitum Cherry Red palette
+            if (!parsedAppearance.accentColor || ['blue', 'purple', 'green'].includes(parsedAppearance.accentColor)) {
+                parsedAppearance.accentColor = 'cherry';
+            }
 
             // Deep merge to ensure all keys exist even if localStorage has partial/old data
             return {
                 ...defaultSettings,
                 ...parsed,
-                appearance: { ...defaultSettings.appearance, ...(parsed.appearance || {}) },
+                appearance: { ...defaultSettings.appearance, ...parsedAppearance },
                 layout: { ...defaultSettings.layout, ...(parsed.layout || {}) },
                 notifications: { ...defaultSettings.notifications, ...(parsed.notifications || {}) },
                 accessibility: { ...defaultSettings.accessibility, ...(parsed.accessibility || {}) },
@@ -103,13 +109,13 @@ export const SettingsProvider = ({ children }) => {
         localStorage.setItem('appSettings', JSON.stringify(settings));
     }, [settings]);
 
-    // Helper to get color hex codes (mock values, ideally from variables)
+    // Helper to get color hex codes matching the Infinitum palette
     const getAccentColorValue = (color) => {
         switch (color) {
-            case 'purple': return '#8b5cf6';
-            case 'green': return '#10b981';
-            case 'blue':
-            default: return '#3b82f6';
+            case 'crimson': return '#9A0E25';
+            case 'smoke': return '#A0A0A3';
+            case 'cherry':
+            default: return '#C41230';
         }
     };
 

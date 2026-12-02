@@ -1,4 +1,4 @@
-/* IncidentTimeline.css - Infinitum Cyber Theme */
+/* IncidentTimeline.css - Jet Black + Smoke Grey + Cherry Red */
 
 .incident-timeline {
     padding: 10px 0;
@@ -26,82 +26,79 @@
 }
 
 .marker-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 4px; /* blocky cyberpunk */
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
     background: var(--bg-secondary);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1rem;
     z-index: 2;
     border: 1px solid var(--border-color);
-    color: var(--text-secondary);
-    box-shadow: 0 0 10px rgba(255, 0, 127, 0.1);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    color: var(--text-tertiary);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .timeline-item:hover .marker-icon {
-    transform: scale(1.15) rotate(5deg);
+    transform: scale(1.08);
     box-shadow: var(--shadow-glow);
 }
 
 .marker-icon.created {
-    color: #fff;
-    border-color: rgba(0, 243, 255, 0.5);
-    background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(0, 243, 255, 0.05));
-    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+    color: #FFFFFF;
+    border-color: var(--color-smoke-grey);
+    background: var(--bg-tertiary);
 }
 
 .marker-icon.assigned {
-    color: #fff;
-    border-color: rgba(59, 130, 246, 0.5);
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.05));
+    color: #FFFFFF;
+    border-color: var(--color-smoke-grey);
+    background: rgba(160, 160, 163, 0.16);
 }
 
 .marker-icon.status_changed {
-    color: var(--warning-color);
-    border-color: rgba(255, 225, 53, 0.5);
-    background: linear-gradient(135deg, rgba(255, 225, 53, 0.2), rgba(255, 225, 53, 0.05));
+    color: #F4A8B5;
+    border-color: rgba(196, 18, 48, 0.5);
+    background: rgba(196, 18, 48, 0.12);
 }
 
 .marker-icon.priority_changed {
-    color: #f97316;
-    border-color: rgba(249, 115, 22, 0.5);
-    background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(249, 115, 22, 0.05));
+    color: #F4A8B5;
+    border-color: rgba(196, 18, 48, 0.6);
+    background: rgba(196, 18, 48, 0.16);
 }
 
 .marker-icon.escalated {
-    color: var(--danger-color);
-    border-color: rgba(255, 62, 62, 0.5);
-    background: linear-gradient(135deg, rgba(255, 62, 62, 0.2), rgba(255, 62, 62, 0.05));
+    color: #FFFFFF;
+    border-color: var(--primary-color);
+    background: rgba(196, 18, 48, 0.26);
 }
 
 .marker-icon.resolved {
-    color: #fff;
-    border-color: var(--success-color);
-    background: linear-gradient(135deg, rgba(57, 255, 20, 0.3), rgba(57, 255, 20, 0.1));
-    box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+    color: #0B0D0E;
+    border-color: #FFFFFF;
+    background: #FFFFFF;
 }
 
 .marker-icon.comment {
     color: var(--primary-color);
-    border-color: var(--border-color);
-    background: linear-gradient(135deg, rgba(255, 0, 127, 0.2), rgba(255, 0, 127, 0.05));
+    border-color: var(--primary-color);
+    background: rgba(196, 18, 48, 0.12);
 }
 
 .marker-line {
     flex-grow: 1;
     width: 2px;
-    background: linear-gradient(to bottom, var(--border-color), rgba(255, 0, 127, 0.1));
+    background: linear-gradient(to bottom, var(--border-strong), var(--border-subtle));
     margin-top: 4px;
     margin-bottom: 4px;
 }
 
 .timeline-content {
     flex-grow: 1;
-    padding-bottom: 32px;
-    padding-top: 4px;
+    padding-bottom: 26px;
+    padding-top: 2px;
 }
 
 .timeline-item.last .timeline-content {
@@ -113,34 +110,34 @@
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 8px;
-    background: rgba(0, 0, 0, 0.4);
+    background: var(--bg-primary);
     padding: 12px 16px;
-    border-radius: 4px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border-color);
     transition: all 0.2s;
 }
 
 .timeline-item:hover .timeline-header {
-    background: rgba(255, 255, 255, 0.05);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    background: var(--bg-tertiary);
+    box-shadow: var(--shadow-sm);
     transform: translateX(4px);
-    border-color: var(--accent-cyan);
+    border-color: var(--primary-color);
 }
 
 .event-message {
-    font-family: var(--font-heading);
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    font-size: 0.88rem;
+    letter-spacing: 0.01em;
     line-height: 1.4;
 }
 
 .event-time {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.70rem;
-    font-weight: 600;
+    font-family: var(--font-tech);
+    font-size: 0.8rem;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.04em;
     color: var(--text-tertiary);
     white-space: nowrap;
 }
@@ -152,7 +149,7 @@
 }
 
 .event-user {
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--text-secondary);
     display: flex;
@@ -161,12 +158,12 @@
 
 .user-role-badge {
     margin-left: 8px;
-    font-size: 0.60rem;
+    font-size: 0.62rem;
     font-weight: 800;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 2px 6px;
-    border-radius: 2px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    padding: 2px 7px;
+    border-radius: 3px;
     color: var(--text-primary);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -178,8 +175,8 @@
     padding: 32px;
     color: var(--text-tertiary);
     font-style: italic;
-    font-size: 0.95rem;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
+    font-size: 0.92rem;
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
     border: 1px dashed var(--border-color);
 }

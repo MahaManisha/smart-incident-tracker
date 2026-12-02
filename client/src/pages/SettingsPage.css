@@ -177,7 +177,7 @@
 
 /* Light Theme Preview */
 .theme-preview.light {
-    background: #fff;
+    background: #A0A0A3;
 }
 
 .theme-preview.light::after {
@@ -187,12 +187,12 @@
     left: 0;
     width: 20%;
     height: 100%;
-    background: #f1f5f9;
+    background: #D4D4D8;
 }
 
 /* Dark Theme Preview */
 .theme-preview.dark {
-    background: #1e293b;
+    background: #0B0D0E;
 }
 
 .theme-preview.dark::after {
@@ -202,12 +202,12 @@
     left: 0;
     width: 20%;
     height: 100%;
-    background: #0f172a;
+    background: #1D1F22;
 }
 
 /* System Theme Preview */
 .theme-preview.system {
-    background: linear-gradient(135deg, #fff 50%, #1e293b 50%);
+    background: linear-gradient(135deg, #A0A0A3 50%, #0B0D0E 50%);
 }
 
 /* Color Swatches */
@@ -235,16 +235,16 @@
     box-shadow: 0 0 0 2px var(--text-primary);
 }
 
-.swatch-blue {
-    background-color: #3b82f6;
+.swatch-cherry {
+    background-color: #C41230;
 }
 
-.swatch-purple {
-    background-color: #8b5cf6;
+.swatch-crimson {
+    background-color: #9A0E25;
 }
 
-.swatch-green {
-    background-color: #10b981;
+.swatch-smoke {
+    background-color: #A0A0A3;
 }
 
 /* Toggles */

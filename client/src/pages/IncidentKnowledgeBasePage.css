@@ -91,7 +91,7 @@
 }
 
 .incident-item.selected {
-  background: rgba(var(--primary-color-rgb), 0.05);
+  background: rgba(var(--primary-color-rgb), 0.1);
   border-left-color: var(--primary-color);
 }
 
@@ -103,16 +103,19 @@
 }
 
 .incident-id {
-  font-family: monospace;
-  font-size: 0.9rem;
+  font-family: var(--font-tech);
+  font-size: 0.95rem;
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.05em;
 }
 
 .severity-badge,
 .doc-badge {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
   text-transform: uppercase;
@@ -120,28 +123,33 @@
 
 /* Badge variants */
 .severity-critical {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: rgba(196, 18, 48, 0.24);
+  color: #FFFFFF;
+  border: 1px solid var(--primary-color);
 }
 
 .severity-high {
-  background: #ffedd5;
-  color: #c2410c;
+  background: rgba(196, 18, 48, 0.14);
+  color: #F4A8B5;
+  border: 1px solid rgba(196, 18, 48, 0.5);
 }
 
 .severity-medium {
-  background: #fef3c7;
-  color: #b45309;
+  background: rgba(160, 160, 163, 0.16);
+  color: #FFFFFF;
+  border: 1px solid rgba(160, 160, 163, 0.4);
 }
 
 .severity-low {
-  background: #d1fae5;
-  color: #047857;
+  background: rgba(160, 160, 163, 0.08);
+  color: var(--color-smoke-grey);
+  border: 1px solid rgba(160, 160, 163, 0.25);
 }
 
 .doc-badge {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: rgba(196, 18, 48, 0.16);
+  color: #FFFFFF;
+  border: 1px solid rgba(196, 18, 48, 0.4);
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -199,8 +207,9 @@
 }
 
 .doc-id {
-  font-family: monospace;
-  font-weight: 600;
+  font-family: var(--font-tech);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.05em;
   color: var(--text-secondary);
 }
 
@@ -315,30 +324,24 @@
 
 /* File Icon Colors */
 .file-icon.pdf {
-  color: #dc2626;
+  color: var(--primary-color);
 }
 
-/* Red */
 .file-icon.excel {
-  color: #16a34a;
+  color: #FFFFFF;
 }
 
-/* Green */
 .file-icon.ppt {
-  color: #ea580c;
+  color: #F4A8B5;
 }
 
-/* Orange */
 .file-icon.image {
-  color: #2563eb;
+  color: var(--color-smoke-grey);
 }
 
-/* Blue */
 .file-icon.text {
-  color: #64748b;
+  color: var(--text-tertiary);
 }
-
-/* Gray */
 
 .attachment-info {
   flex: 1;

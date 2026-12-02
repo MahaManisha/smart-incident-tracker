@@ -126,16 +126,16 @@ const UpdateStatusModal = ({ incident, isOpen, onClose, onSuccess }) => {
         </div>
 
         {status === INCIDENT_STATUS.RESOLVED ? (
-          <div className="kb-capture-area animate-fade-in space-y-4 p-4 bg-emerald-500/5 border border-emerald-500/20 rounded">
-             <div className="flex items-center gap-2 text-emerald-500 font-bold text-sm mb-2 uppercase tracking-wide">
-                <FaCheckCircle /> Knowledge Base Acquisition
+          <div className="kb-capture-area animate-fade-in" style={{ padding: '16px', background: 'var(--bg-tertiary)', border: '1px solid var(--border-strong)', borderRadius: '6px' }}>
+             <div className="flex items-center gap-2 font-bold text-sm mb-2 uppercase tracking-wide" style={{ color: 'var(--text-primary)' }}>
+                <FaCheckCircle style={{ color: 'var(--primary-color)' }} /> Knowledge Base Acquisition
              </div>
              
              <div className="form-group">
-                <label className="form-label-premium required text-emerald-400/80"><FaSkull size={10} className="mr-1" /> Confirmed Root Cause</label>
+                <label className="form-label-premium required"><FaSkull size={10} className="mr-1" /> Confirmed Root Cause</label>
                 <input 
                   type="text" 
-                  className="form-input-premium border-emerald-500/30 focus:border-emerald-500" 
+                  className="form-input-premium" 
                   placeholder="e.g. Memory leak in high-traffic microservice"
                   value={rootCause}
                   onChange={(e) => setRootCause(e.target.value)}
@@ -143,9 +143,9 @@ const UpdateStatusModal = ({ incident, isOpen, onClose, onSuccess }) => {
              </div>
 
              <div className="form-group">
-                <label className="form-label-premium required text-emerald-400/80">Resolution Summary (Fix)</label>
+                <label className="form-label-premium required">Resolution Summary (Fix)</label>
                 <textarea 
-                  className="form-textarea-premium border-emerald-500/30 focus:border-emerald-500" 
+                  className="form-textarea-premium" 
                   rows="3"
                   placeholder="Describe how the issue was mitigated and fixed..."
                   value={resolutionNotes}

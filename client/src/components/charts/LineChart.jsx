@@ -12,20 +12,27 @@ const LineChart = ({ data, title, height = 300 }) => {
                 align: 'end',
                 labels: {
                     usePointStyle: true,
-                    boxWidth: 8
+                    boxWidth: 8,
+                    color: '#D1D1D4',
+                    font: {
+                        family: "'Inter', system-ui, sans-serif",
+                        weight: '500',
+                        size: 12
+                    }
                 }
             },
             title: {
                 display: !!title,
                 text: title,
                 font: {
-                    size: 16,
-                    weight: 'bold'
+                    family: "'Orbitron', 'Inter', sans-serif",
+                    size: 15,
+                    weight: '600'
                 },
                 padding: {
                     bottom: 20
                 },
-                color: '#1e293b',
+                color: '#FFFFFF',
                 align: 'start'
             },
             tooltip: {
@@ -38,13 +45,28 @@ const LineChart = ({ data, title, height = 300 }) => {
                 beginAtZero: true,
                 ticks: {
                     precision: 0,
-                    stepSize: 1
+                    stepSize: 1,
+                    color: '#A0A0A3',
+                    font: {
+                        family: "'Rajdhani', 'Inter', sans-serif",
+                        weight: '600',
+                        size: 12
+                    }
                 },
                 grid: {
-                    borderDash: [5, 5]
+                    borderDash: [5, 5],
+                    color: 'rgba(160, 160, 163, 0.12)'
                 }
             },
             x: {
+                ticks: {
+                    color: '#A0A0A3',
+                    font: {
+                        family: "'Inter', system-ui, sans-serif",
+                        weight: '500',
+                        size: 11
+                    }
+                },
                 grid: {
                     display: false
                 }
@@ -68,7 +90,7 @@ const LineChart = ({ data, title, height = 300 }) => {
 
     if (!data || !data.labels || data.labels.length === 0) {
         return (
-            <div style={{ height, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b' }}>
+            <div style={{ height, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#A0A0A3' }}>
                 <p>No data available</p>
             </div>
         );

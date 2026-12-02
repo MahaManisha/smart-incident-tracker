@@ -1,96 +1,98 @@
-/* Infinitum Cyber Button Theme */
+/* Infinitum Enterprise Button Theme */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    font-family: var(--font-heading);
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-weight: var(--font-weight-semibold);
     line-height: 1;
     white-space: nowrap;
-    border-radius: 4px; /* More angular cyber look */
+    border-radius: var(--radius-md);
     border: 1px solid transparent;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     cursor: pointer;
     user-select: none;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.02em;
 }
 
 /* === Variants === */
 
-/* Primary: Neon Magenta */
+/* Primary: Cherry Red */
 .btn-primary {
     background: var(--primary-color);
-    color: white;
+    color: var(--color-white);
     border-color: var(--primary-color);
     box-shadow: var(--shadow-glow);
 }
 
 .btn-primary:hover:not(:disabled) {
     background: var(--primary-hover);
-    box-shadow: 0 0 25px var(--primary-color);
+    border-color: var(--primary-hover);
+    box-shadow: 0 6px 22px rgba(196, 18, 48, 0.4);
     transform: translateY(-2px);
 }
 
 .btn-primary:active:not(:disabled) {
+    background: var(--primary-dark);
     transform: translateY(1px);
-    box-shadow: 0 0 10px var(--primary-color);
+    box-shadow: var(--shadow-sm);
 }
 
-/* Secondary: Dark Cyber with Border */
+/* Secondary: Smoke Grey Border */
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.05);
-    color: #fff;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
     border-color: var(--border-color);
-    backdrop-filter: blur(5px);
 }
 
 .btn-secondary:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: var(--primary-color);
-    color: var(--primary-color);
+    background: var(--bg-elevated);
+    border-color: var(--color-smoke-grey);
+    color: var(--color-white);
     transform: translateY(-2px);
-    box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
+    box-shadow: var(--shadow-md);
 }
 
-/* Outline: Cyan Theme for distinction */
+/* Outline: Smoke Grey / Cherry Red hover */
 .btn-outline {
     background: transparent;
-    color: var(--accent-cyan);
-    border-color: var(--accent-cyan);
+    color: var(--text-secondary);
+    border-color: var(--border-strong);
 }
 
 .btn-outline:hover:not(:disabled) {
-    background: rgba(0, 243, 255, 0.05);
-    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+    background: var(--primary-subtle);
+    border-color: var(--primary-color);
+    color: var(--color-white);
+    box-shadow: var(--shadow-glow);
     transform: translateY(-2px);
 }
 
-/* Danger: Neon Red */
+/* Danger: Cherry Red */
 .btn-danger {
     background: var(--danger-color);
-    color: white;
+    color: var(--color-white);
     border-color: var(--danger-color);
-    box-shadow: 0 0 15px rgba(255, 62, 62, 0.3);
+    box-shadow: var(--shadow-glow);
 }
 
 .btn-danger:hover:not(:disabled) {
-    background: #ff5e5e;
-    box-shadow: 0 0 25px rgba(255, 62, 62, 0.5);
+    background: var(--primary-hover);
+    box-shadow: 0 6px 22px rgba(196, 18, 48, 0.45);
     transform: translateY(-2px);
 }
 
 /* Ghost: Minimal Translucent */
 .btn-ghost {
     background: transparent;
-    color: var(--text-secondary);
+    color: var(--text-tertiary);
     border-color: transparent;
 }
 
 .btn-ghost:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.05);
-    color: #fff;
+    background: var(--surface-hover);
+    color: var(--text-primary);
 }
 
 /* === Sizes === */

@@ -212,7 +212,7 @@ const ChatPage = () => {
                                                         strong: ({node, ...props}) => {
                                                             const text = props.children?.[0]?.toString();
                                                             if (text && text.startsWith('@')) {
-                                                                return <span className="mention" style={{ color: 'var(--blue-500)', fontWeight: 'bold', background: 'var(--blue-50)', padding: '2px 4px', borderRadius: '4px' }}>{props.children}</span>;
+                                                                return <span className="mention" style={{ color: '#FFFFFF', fontWeight: 'bold', background: 'rgba(196, 18, 48, 0.28)', border: '1px solid rgba(196, 18, 48, 0.5)', padding: '2px 5px', borderRadius: '4px' }}>{props.children}</span>;
                                                             }
                                                             return <strong {...props} />;
                                                         }

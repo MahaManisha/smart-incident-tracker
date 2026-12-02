@@ -1,120 +1,105 @@
-/* Enterprise Status Badges */
+/* Enterprise Status Badges (Jet Black + Smoke Grey + Cherry Red) */
 .badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 2px 10px;
+    padding: 3px 10px;
     border-radius: var(--radius-full);
-    font-size: 0.75rem;
-    /* 12px */
-    font-weight: 600;
-    line-height: 1.5;
+    font-family: var(--font-tech);
+    font-size: 0.78rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
     white-space: nowrap;
-    letter-spacing: 0.02em;
-    text-transform: capitalize;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
 /* === Severity === */
 .badge-critical {
-    background-color: #fee2e2;
-    /* red-100 */
-    color: #991b1b;
-    /* red-800 */
-    border: 1px solid #fecaca;
+    background-color: rgba(196, 18, 48, 0.24);
+    color: #FFFFFF;
+    border: 1px solid var(--color-cherry-red);
 }
 
 .badge-high {
-    background-color: #ffedd5;
-    /* orange-100 */
-    color: #9a3412;
-    /* orange-800 */
-    border: 1px solid #fed7aa;
+    background-color: rgba(196, 18, 48, 0.13);
+    color: #F4A8B5;
+    border: 1px solid rgba(196, 18, 48, 0.55);
 }
 
 .badge-medium {
-    background-color: #fef9c3;
-    /* yellow-100 */
-    color: #854d0e;
-    /* yellow-800 */
-    border: 1px solid #fde047;
+    background-color: rgba(160, 160, 163, 0.16);
+    color: #FFFFFF;
+    border: 1px solid rgba(160, 160, 163, 0.45);
 }
 
 .badge-low {
-    background-color: #f1f5f9;
-    /* slate-100 */
-    color: #475569;
-    /* slate-600 */
-    border: 1px solid #e2e8f0;
+    background-color: rgba(160, 160, 163, 0.08);
+    color: var(--color-smoke-grey);
+    border: 1px solid rgba(160, 160, 163, 0.25);
 }
 
 /* === Status === */
 .badge-open {
-    background-color: #e0e7ff;
-    /* indigo-100 */
-    color: #3730a3;
-    /* indigo-800 */
-    border: 1px solid #c7d2fe;
+    background-color: rgba(196, 18, 48, 0.18);
+    color: #FFFFFF;
+    border: 1px solid var(--color-cherry-red);
 }
 
 .badge-assigned {
-    background-color: #dbeafe;
-    /* blue-100 */
-    color: #1e40af;
-    /* blue-800 */
-    border: 1px solid #bfdbfe;
+    background-color: rgba(160, 160, 163, 0.16);
+    color: #FFFFFF;
+    border: 1px solid var(--color-smoke-grey);
 }
 
 .badge-investigating {
-    background-color: #e0f2fe;
-    /* sky-100 */
-    color: #0369a1;
-    /* sky-800 */
-    border: 1px solid #bae6fd;
+    background-color: rgba(196, 18, 48, 0.1);
+    color: #F4A8B5;
+    border: 1px solid rgba(196, 18, 48, 0.4);
 }
 
 .badge-resolved {
-    background-color: #dcfce7;
-    /* green-100 */
-    color: #166534;
-    /* green-800 */
-    border: 1px solid #bbf7d0;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .badge-closed {
-    background-color: #f3f4f6;
-    /* gray-100 */
-    color: #1f2937;
-    /* gray-800 */
-    border: 1px solid #e5e7eb;
+    background-color: rgba(160, 160, 163, 0.08);
+    color: var(--color-smoke-grey);
+    border: 1px solid rgba(160, 160, 163, 0.25);
 }
 
 /* === SLA === */
 .badge-sla-within {
-    background-color: #dcfce7;
-    color: #15803d;
+    background-color: rgba(160, 160, 163, 0.14);
+    color: #FFFFFF;
+    border: 1px solid rgba(160, 160, 163, 0.4);
 }
 
 .badge-sla-warning {
-    background-color: #ffedd5;
-    color: #c2410c;
+    background-color: rgba(196, 18, 48, 0.14);
+    color: #F4A8B5;
+    border: 1px solid rgba(196, 18, 48, 0.5);
 }
 
 .badge-sla-breach {
-    background-color: #fee2e2;
-    color: #b91c1c;
+    background-color: rgba(196, 18, 48, 0.26);
+    color: #FFFFFF;
+    border: 1px solid var(--color-cherry-red);
     animation: pulse-red 2s infinite;
 }
 
 @keyframes pulse-red {
     0% {
-        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
+        box-shadow: 0 0 0 0 rgba(196, 18, 48, 0.45);
     }
 
     70% {
-        box-shadow: 0 0 0 4px rgba(220, 38, 38, 0);
+        box-shadow: 0 0 0 5px rgba(196, 18, 48, 0);
     }
 
     100% {
-        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+        box-shadow: 0 0 0 0 rgba(196, 18, 48, 0);
     }
 }

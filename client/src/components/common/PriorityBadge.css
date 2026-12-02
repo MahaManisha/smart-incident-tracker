@@ -2,35 +2,37 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.125rem 0.5rem;
+    padding: 0.15rem 0.55rem;
     border-radius: var(--radius-sm);
-    font-size: var(--font-size-xs);
+    font-family: var(--font-tech);
+    font-size: 0.8rem;
     font-weight: var(--font-weight-bold);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
     border: 1px solid;
 }
 
 .priority-badge.priority-p0 {
-    background-color: rgba(255, 59, 59, 0.15);
-    color: var(--priority-p0);
-    border-color: var(--priority-p0);
+    background-color: rgba(196, 18, 48, 0.22);
+    color: #FFFFFF;
+    border-color: var(--color-cherry-red);
 }
 
 .priority-badge.priority-p1 {
-    background-color: rgba(255, 140, 0, 0.15);
-    color: var(--priority-p1);
-    border-color: var(--priority-p1);
+    background-color: rgba(196, 18, 48, 0.12);
+    color: #F2A2AF;
+    border-color: rgba(196, 18, 48, 0.55);
 }
 
 .priority-badge.priority-p2 {
-    background-color: rgba(255, 215, 0, 0.15);
-    color: var(--priority-p2);
-    border-color: var(--priority-p2);
+    background-color: rgba(160, 160, 163, 0.14);
+    color: #FFFFFF;
+    border-color: rgba(160, 160, 163, 0.45);
 }
 
 .priority-badge.priority-p3 {
-    background-color: rgba(0, 200, 83, 0.15);
-    color: var(--priority-p3);
-    border-color: var(--priority-p3);
+    background-color: rgba(160, 160, 163, 0.07);
+    color: var(--color-smoke-grey);
+    border-color: rgba(160, 160, 163, 0.25);
 }

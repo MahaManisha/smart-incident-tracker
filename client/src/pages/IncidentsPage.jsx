@@ -105,9 +105,9 @@ const IncidentsPage = () => {
             <Button
               variant="primary"
               onClick={() => navigate('/incidents/create')}
-              className="btn-primary"
+              className="btn-primary create-incident-btn"
             >
-              <FaPlus className="btn-icon" /> Create Incident
+              <FaPlus className="create-incident-icon" />Create Incident
             </Button>
           )}
         </div>

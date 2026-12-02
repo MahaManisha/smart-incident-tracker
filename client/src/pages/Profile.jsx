@@ -14,11 +14,11 @@ import { FiActivity, FiEdit3, FiKey, FiChevronRight } from 'react-icons/fi';
 import { MdOutlineAdminPanelSettings, MdVerified } from 'react-icons/md';
 import './Profile.css';
 
-// ── Role config ─────────────────────────────────────────────────
+// ── Role config (Jet Black + Smoke Grey + Cherry Red) ─────────────
 const ROLE_CONFIG = {
-  ADMIN:     { color: '#ff007f', glow: 'rgba(255,0,127,0.4)',  gradient: 'linear-gradient(135deg,#ff007f,#c2006a)', icon: <MdOutlineAdminPanelSettings />, label: 'Site Administrator' },
-  RESPONDER: { color: '#00d4ff', glow: 'rgba(0,212,255,0.4)', gradient: 'linear-gradient(135deg,#00d4ff,#007acc)', icon: <FaShieldAlt />,                  label: 'Incident Responder' },
-  REPORTER:  { color: '#a855f7', glow: 'rgba(168,85,247,0.4)',gradient: 'linear-gradient(135deg,#a855f7,#7c3aed)', icon: <FaUser />,                        label: 'Standard Reporter' },
+  ADMIN:     { color: '#C41230', glow: 'rgba(196,18,48,0.38)',   gradient: 'linear-gradient(135deg,#C41230,#8E0C22)', icon: <MdOutlineAdminPanelSettings />, label: 'Site Administrator' },
+  RESPONDER: { color: '#A0A0A3', glow: 'rgba(160,160,163,0.3)', gradient: 'linear-gradient(135deg,#3A3C40,#1D1F22)', icon: <FaShieldAlt />,                  label: 'Incident Responder' },
+  REPORTER:  { color: '#D4D4D8', glow: 'rgba(212,212,216,0.28)',gradient: 'linear-gradient(135deg,#525458,#25282C)', icon: <FaUser />,                        label: 'Standard Reporter' },
 };
 
 // ── Stat Card ────────────────────────────────────────────────────
@@ -173,11 +173,11 @@ const Profile = () => {
 
         {/* ══ STATS BAR ══════════════════════════════════════════ */}
         <div className="prof-stats-bar">
-          <StatCard icon={<FaCheckCircle />} label="Account Status"   value="Active"  color="#22c55e" />
-          <StatCard icon={<FaClock />}       label="Session"          value="Online"  color="#00d4ff" />
-          <StatCard icon={<FaBell />}        label="Email Alerts"     value={user?.notificationPreferences?.emailThreshold?.replace('_AND_ABOVE','+') || 'ALL'} color="#f59e0b" />
-          <StatCard icon={<FaLayerGroup />}  label="SMS Alerts"       value={user?.notificationPreferences?.smsThreshold?.replace('_AND_ABOVE','+') || 'P0'} color="#a855f7" />
-          <StatCard icon={<FaCalendarAlt />} label="Member Since"     value={memberSince.split(' ')[2] || '2026'} color="#ff007f" />
+          <StatCard icon={<FaCheckCircle />} label="Account Status"   value="Active"  color="#FFFFFF" />
+          <StatCard icon={<FaClock />}       label="Session"          value="Online"  color="#A0A0A3" />
+          <StatCard icon={<FaBell />}        label="Email Alerts"     value={user?.notificationPreferences?.emailThreshold?.replace('_AND_ABOVE','+') || 'ALL'} color="#C41230" />
+          <StatCard icon={<FaLayerGroup />}  label="SMS Alerts"       value={user?.notificationPreferences?.smsThreshold?.replace('_AND_ABOVE','+') || 'P0'} color="#A0A0A3" />
+          <StatCard icon={<FaCalendarAlt />} label="Member Since"     value={memberSince.split(' ')[2] || '2026'} color="#C41230" />
         </div>
 
         {/* ══ DETAIL GRID ════════════════════════════════════════ */}
@@ -196,16 +196,16 @@ const Profile = () => {
             </div>
             <div className="prof-card-body">
               <InfoRow icon={<FaUser />}      label="Full Name"     value={user?.name}        accent={rConf.color} />
-              <InfoRow icon={<FaEnvelope />}  label="Email Address" value={user?.email}        accent="#00d4ff" />
-              <InfoRow icon={<FaPhone />}     label="Phone Number"  value={user?.phoneNumber || 'Not provided'} accent="#22c55e" />
-              <InfoRow icon={<FaBuilding />}  label="Department"    value={user?.department || 'General Operations'} accent="#f59e0b" />
+              <InfoRow icon={<FaEnvelope />}  label="Email Address" value={user?.email}        accent="#A0A0A3" />
+              <InfoRow icon={<FaPhone />}     label="Phone Number"  value={user?.phoneNumber || 'Not provided'} accent="#D4D4D8" />
+              <InfoRow icon={<FaBuilding />}  label="Department"    value={user?.department || 'General Operations'} accent="#C41230" />
             </div>
           </section>
 
           {/* ── Account Governance ── */}
           <section className="prof-card">
             <div className="prof-card-header">
-              <div className="prof-card-icon" style={{ background: '#22c55e22', color: '#22c55e' }}>
+              <div className="prof-card-icon" style={{ background: 'rgba(160,160,163,0.14)', color: '#FFFFFF' }}>
                 <FaShieldAlt />
               </div>
               <div>
@@ -214,9 +214,9 @@ const Profile = () => {
               </div>
             </div>
             <div className="prof-card-body">
-              <InfoRow icon={<FaShieldAlt />}     label="Account Status" value="Active & Verified" accent="#22c55e" />
-              <InfoRow icon={<FaCalendarAlt />}   label="Member Since"   value={memberSince}        accent="#00d4ff" />
-              <InfoRow icon={<FaClock />}         label="Session State"  value="Online Now"         accent="#22c55e" />
+              <InfoRow icon={<FaShieldAlt />}     label="Account Status" value="Active & Verified" accent="#FFFFFF" />
+              <InfoRow icon={<FaCalendarAlt />}   label="Member Since"   value={memberSince}        accent="#A0A0A3" />
+              <InfoRow icon={<FaClock />}         label="Session State"  value="Online Now"         accent="#D4D4D8" />
               <InfoRow icon={<FaUserCog />}       label="Permissions"    value={rConf.label}        accent={rConf.color} />
             </div>
           </section>
@@ -224,7 +224,7 @@ const Profile = () => {
           {/* ── Notification Preferences ── */}
           <section className="prof-card">
             <div className="prof-card-header">
-              <div className="prof-card-icon" style={{ background: '#f59e0b22', color: '#f59e0b' }}>
+              <div className="prof-card-icon" style={{ background: 'rgba(196,18,48,0.16)', color: '#C41230' }}>
                 <FaBell />
               </div>
               <div>
@@ -234,9 +234,9 @@ const Profile = () => {
             </div>
             <div className="prof-card-body">
               {[
-                { label: 'Email Alerts',  val: user?.notificationPreferences?.emailThreshold, color: '#ff007f' },
-                { label: 'SMS Alerts',    val: user?.notificationPreferences?.smsThreshold,   color: '#00d4ff' },
-                { label: 'Push Alerts',   val: user?.notificationPreferences?.pushThreshold,  color: '#a855f7' },
+                { label: 'Email Alerts',  val: user?.notificationPreferences?.emailThreshold, color: '#C41230' },
+                { label: 'SMS Alerts',    val: user?.notificationPreferences?.smsThreshold,   color: '#A0A0A3' },
+                { label: 'Push Alerts',   val: user?.notificationPreferences?.pushThreshold,  color: '#D4D4D8' },
               ].map(({ label, val, color }) => (
                 <div className="prof-notif-row" key={label}>
                   <span className="prof-notif-label">{label}</span>
@@ -257,7 +257,7 @@ const Profile = () => {
           {/* ── Security Snapshot ── */}
           <section className="prof-card">
             <div className="prof-card-header">
-              <div className="prof-card-icon" style={{ background: '#a855f722', color: '#a855f7' }}>
+              <div className="prof-card-icon" style={{ background: 'rgba(160,160,163,0.14)', color: '#A0A0A3' }}>
                 <FaFingerprint />
               </div>
               <div>
@@ -266,10 +266,10 @@ const Profile = () => {
               </div>
             </div>
             <div className="prof-card-body">
-              <InfoRow icon={<FaIdBadge />}     label="User ID"        value={user?._id?.substring(0,16) + '…'}        accent="#a855f7" />
+              <InfoRow icon={<FaIdBadge />}     label="User ID"        value={user?._id?.substring(0,16) + '…'}        accent="#A0A0A3" />
               <InfoRow icon={<FaFingerprint />} label="Signature"      value={user?._id?.substring(0,8).toUpperCase()}  accent={rConf.color} />
-              <InfoRow icon={<FaShieldAlt />}   label="2FA Status"     value="Password Protected"                        accent="#22c55e" />
-              <InfoRow icon={<FaLock />}        label="Last Password"  value="Use button to update"                      accent="#f59e0b" />
+              <InfoRow icon={<FaShieldAlt />}   label="2FA Status"     value="Password Protected"                        accent="#FFFFFF" />
+              <InfoRow icon={<FaLock />}        label="Last Password"  value="Use button to update"                      accent="#C41230" />
             </div>
           </section>
         </div>

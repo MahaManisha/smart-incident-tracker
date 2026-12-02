@@ -196,7 +196,7 @@ const MyDocumentsPage = () => {
                 {/* Filters */}
                 <div className="filters-bar">
                     <div style={{ position: 'relative', flex: 1, minWidth: '250px' }}>
-                        <FaSearch style={{ position: 'absolute', left: '12px', top: '12px', color: '#9ca3af' }} />
+                        <FaSearch style={{ position: 'absolute', left: '12px', top: '12px', color: '#A0A0A3' }} />
                         <input
                             type="text"
                             placeholder="Search by name or ID..."
@@ -230,7 +230,7 @@ const MyDocumentsPage = () => {
                     <LoadingSpinner />
                 ) : documents.length === 0 ? (
                     <div className="empty-state">
-                        <FaCloudUploadAlt style={{ fontSize: '3rem', marginBottom: '1rem', color: '#9ca3af' }} />
+                        <FaCloudUploadAlt style={{ fontSize: '3rem', marginBottom: '1rem', color: '#C41230' }} />
                         <h3>No documents uploaded yet</h3>
                         <p>Upload files to attach them to your incident reports.</p>
                     </div>
@@ -262,7 +262,7 @@ const MyDocumentsPage = () => {
                                                     {doc.incident_id.incidentNumber || 'View Incident'}
                                                 </span>
                                             ) : (
-                                                <span style={{ color: '#9ca3af' }}>Unlinked</span>
+                                                <span style={{ color: '#A0A0A3' }}>Unlinked</span>
                                             )}
                                         </td>
                                         <td>{getFileExt(doc.file_type)}</td>
@@ -348,7 +348,7 @@ const MyDocumentsPage = () => {
                                     onChange={handleFileChange}
                                     accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
                                 />
-                                <small style={{ color: '#9ca3af', marginTop: '4px', display: 'block' }}>Max 10MB. Allowed: PDF, DOC, DOCX, PNG, JPG</small>
+                                <small style={{ color: '#A0A0A3', marginTop: '4px', display: 'block' }}>Max 10MB. Allowed: PDF, DOC, DOCX, PNG, JPG</small>
                             </div>
                             <div className="form-actions">
                                 <button type="button" className="btn btn-secondary" onClick={() => setIsUploadModalOpen(false)}>Cancel</button>
